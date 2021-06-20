@@ -118,10 +118,13 @@ def update_order_table(coin1, coin2, coin3, subaccount):
 
 # Update Price Chart
 @anvil.server.callable
-def update_price_chart(coin1, coin2):
+def update_price_chart(selected_values):
     global ftx_api_key
     global ftx_api_secret
 
+    asset = selected_values[0] # list of assets
+    instrument = selected_values[1] # list of unstruments
+    
     client = _ftx.FtxClient(api_key=ftx_api_key, api_secret=ftx_api_secret)
     interval = 3600 # '1h'
     limit = 1000 # max. 1000 values
@@ -129,7 +132,11 @@ def update_price_chart(coin1, coin2):
     unix_start = time.mktime(time_start.timetuple())
     time_end = datetime.datetime.now()
     unix_end = time.mktime(time_end.timetuple())
-
+    
+    coin1 = asset[0] + '-' + instrument[0]
+    coin2 = asset[0] + '-' + instrument[1]
+    coin3 = asset[0] + '-' + instrument[2]
+        
     try:
         hist_coin1 = client.get_historical_data(coin1,interval,limit,unix_start,unix_end)
     except:
@@ -142,6 +149,12 @@ def update_price_chart(coin1, coin2):
         hist_coin2 = []
     df_hist_coin2 = pd.DataFrame(hist_coin2)
 
+    try:
+        hist_coin3 = client.get_historical_data(coin2,interval,limit,unix_start,unix_end)
+    except:
+        hist_coin3 = []
+    df_hist_coin3 = pd.DataFrame(hist_coin3)
+    
     # Only provide data in plotly format; layout handled on client-side
     data = []
     trace = go.Scatter(
@@ -157,5 +170,12 @@ def update_price_chart(coin1, coin2):
             line = dict(dash='dot'),
             name = coin2)
     data.append(trace)   
+    trace = go.Scatter(
+            x = df_hist_coin3['startTime'],
+            y = df_hist_coin3['close'],
+            mode = 'lines',
+            line = dict(dash='dot'),
+            name = coin3)
+    data.append(trace) 
     return data
   

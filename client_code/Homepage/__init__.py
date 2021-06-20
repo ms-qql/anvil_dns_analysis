@@ -10,9 +10,7 @@ import plotly.graph_objects as go
 # Drop-down lists based on datatable entries
 asset_list = [(asset['name']) for asset in app_tables.assets.search()]
 instrument_list = [(instrument['name']) for instrument in app_tables.instruments.search()]
-subaccount_list = [(subaccount['name']) for subaccount in app_tables.subaccounts.search()] 
-tradedirection_list = [(tradedirection['name']) for tradedirection in app_tables.trade_directions.search()]
-
+selected_values = []
 
 
 class Homepage(HomepageTemplate):
@@ -21,7 +19,7 @@ class Homepage(HomepageTemplate):
     self.init_components(**properties)
 
     # Any code you write here will run when the form opens.
-   
+    global selected_values
     self.asset1_drop_down.items = asset_list
     self.asset2_drop_down.items = asset_list
     self.asset3_drop_down.items = asset_list
@@ -29,50 +27,51 @@ class Homepage(HomepageTemplate):
     self.instrument2_drop_down.items = instrument_list
     self.instrument3_drop_down.items = instrument_list
     
-    plot_data = anvil.server.call('update_price_chart','BTC-PERP', 'BTC-0924')
+    selected_values = self.init_coin() # list of 2 lists (asset & instruments)
+    #asset = selected_values[0] # list of assets
+    #instrument = selected_values[1] # list of unstruments
+
+    print(selected_values)
+    #print(asset[1], instrument[2])
+
+    plot_data = anvil.server.call('update_price_chart',selected_values)
     self.price_plot.data = plot_data #get data from server
     self.price_plot.layout = {'title': 'Price (USD)','xaxis': {'title': 'date'}} # specify layout
     
   # -------------- Own functions ----------------------------------  
   
-  def create_coin(self, coin_number):
-    # Build the coin based on separated asset and instrument input 
-    # Initialize coin
-    asset = 'BTC'
-    # Check for the specific selected dropdown menu (coin1, 2 or 3)
-    if coin_number == 1:  
-      instrument = 'PERP' # NOTE: to be replaced with table read
-      # Update values in case new field in drop-down is selected
-      if self.asset1_drop_down.selected_value:
-        asset = self.asset1_drop_down.selected_value 
-      if self.instrument1_drop_down.selected_value:
-        instrument = self.instrument1_drop_down.selected_value
-    if coin_number == 2:  
-      instrument = '0625'# NOTE: to be replaced with table read
-      # Update values in case new field in drop-down is selected
-      if self.asset2_drop_down.selected_value:
-        asset = self.asset2_drop_down.selected_value 
-      if self.instrument2_drop_down.selected_value:
-        instrument = self.instrument2_drop_down.selected_value
-    if coin_number == 3:  
-      instrument = '0924' # NOTE: to be replaced with table read
-      # Update values in case new field in drop-down is selected
-      if self.asset3_drop_down.selected_value:
-        asset = self.asset3_drop_down.selected_value 
-      if self.instrument3_drop_down.selected_value:
-        instrument = self.instrument3_drop_down.selected_value
-    coin = asset + '-' + instrument    
-    return coin
+  def init_coin(self):
+    # Initialize asset & instruments
+    asset1 = 'BTC'
+    asset2 = 'ETH'
+    asset3 = 'MATIC'
+    instrument1 = 'PERP'
+    instrument2 = '0924'
+    instrument3 = '1231'
+    return [asset1, asset2, asset3], [instrument1, instrument2, instrument3] 
       
   # -------------- Event functions ----------------------------------    
   
   def asset1_drop_down_change(self, **event_args):
     """This method is called when an item is selected"""
+    global selected_values
     print('Asset1 changed!')
+    selected_values[0][0] = self.asset1_drop_down.selected_value # Change Asset 1 in list [asset,instrument]
+    print(selected_values)
+    # Update Price Graph
+    plot_data = anvil.server.call('update_price_chart',selected_values)
+    self.price_plot.data = plot_data #get data from server
+    self.price_plot.layout = {'title': 'Price (USD)','xaxis': {'title': 'date'}} # specify layout
 
   def instrument1_drop_down_change(self, **event_args):
     """This method is called when an item is selected"""
     print('Instrument1 changed!')
+    selected_values[1][0] = self.instrument1_drop_down.selected_value # Change Instrument 1 in list [asset,instrument]
+    print(selected_values)
+    # Update Price Graph
+    plot_data = anvil.server.call('update_price_chart',selected_values)
+    self.price_plot.data = plot_data #get data from server
+    self.price_plot.layout = {'title': 'Price (USD)','xaxis': {'title': 'date'}} # specify layout
 
   def asset2_drop_down_change(self, **event_args):
     """This method is called when an item is selected"""
@@ -81,6 +80,12 @@ class Homepage(HomepageTemplate):
   def instrument2_drop_down_change(self, **event_args):
     """This method is called when an item is selected"""
     print('Instrument2 changed!')
+    selected_values[1][1] = self.instrument2_drop_down.selected_value # Change Instrument 2 in list [asset,instrument]
+    print(selected_values)
+    # Update Price Graph
+    plot_data = anvil.server.call('update_price_chart',selected_values)
+    self.price_plot.data = plot_data #get data from server
+    self.price_plot.layout = {'title': 'Price (USD)','xaxis': {'title': 'date'}} # specify layout
 
   def asset3_drop_down_change(self, **event_args):
     """This method is called when an item is selected"""
@@ -89,19 +94,17 @@ class Homepage(HomepageTemplate):
   def instrument3_drop_down_change(self, **event_args):
     """This method is called when an item is selected"""
     print('Instrument3 changed!')
+    selected_values[1][2] = self.instrument3_drop_down.selected_value # Change Instrument 3 in list [asset,instrument]
+    print(selected_values)
+    # Update Price Graph
+    plot_data = anvil.server.call('update_price_chart',selected_values)
+    self.price_plot.data = plot_data #get data from server
+    self.price_plot.layout = {'title': 'Price (USD)','xaxis': {'title': 'date'}} # specify layout
 
   def drop_down_1_change(self, **event_args):
     """This method is called when an item is selected"""
     print('Trade Direction changed!')
   
-  
-  def timer_1_tick(self, **event_args):
-    """This method is called Every [interval] seconds. Does not trigger if [interval] is 0."""  
-    # Update price graph
-    plot_data = anvil.server.call('update_price_chart',coin1, coin2)
-    self.price_plot.data = plot_data #get data from server
-    self.price_plot.layout = {'title': 'Price (USD)','xaxis': {'title': 'date'}} # specify layout
- 
 
 
 
