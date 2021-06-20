@@ -1,4 +1,3 @@
-import anvil.users
 import json
 import pandas as pd
 import time

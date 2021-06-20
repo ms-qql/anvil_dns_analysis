@@ -3,49 +3,25 @@ services:
 - source: /runtime/services/tables.yml
   client_config: {}
   server_config: {}
-- source: /runtime/services/anvil/users.yml
-  client_config: {allow_signup: false, enable_automatically: true, use_email: true,
-    confirm_email: true}
-  server_config: {user_table: users}
 package_name: Trading_Dashboard
 allow_embedding: false
-name: Clone of Trading Dashboard
+name: DNS Analysis
 runtime_options: {version: 2, client_version: '3', server_version: python3-full}
 metadata: {}
 startup_form: Homepage
 db_schema:
-- name: temp
-  id: 134345
-  python_name: temp
-  columns: {}
-  access: {python_name: temp, app_id: FHOACK5GG74YX5XL, server: full, client: none,
-    table_mapping_name: null, table_mapping_id: null, table_id: 134345}
-- name: Users
-  id: 135572
-  python_name: users
-  columns:
-    1pkMwyL4aKM=:
-      name: email
-      type: string
-      admin_ui: {order: 0, width: 200}
-    sbcl5YJi1_o=:
-      name: enabled
-      type: bool
-      admin_ui: {order: 1, width: 100}
-  access: {python_name: users, app_id: FHOACK5GG74YX5XL, server: full, client: none,
-    table_mapping_name: null, table_mapping_id: null, table_id: 135572}
 - name: trade_directions
-  id: 134342
+  id: 135595
   python_name: trade_directions
   columns:
     Lw06epyYc4g=:
       name: name
       type: string
       admin_ui: {order: 0, width: 200}
-  access: {python_name: trade_directions, app_id: FHOACK5GG74YX5XL, server: full,
-    client: search, table_mapping_name: null, table_mapping_id: null, table_id: 134342}
+  access: {python_name: trade_directions, app_id: XMRUQCPLTDBOTEB6, server: full,
+    client: search, table_mapping_name: null, table_mapping_id: null, table_id: 135595}
 - name: order_table
-  id: 134760
+  id: 135602
   python_name: order_table
   columns:
     7zrTU+3RXA8=:
@@ -72,20 +48,46 @@ db_schema:
       name: coin
       type: string
       admin_ui: {order: 0, width: 200}
-  access: {python_name: order_table, app_id: FHOACK5GG74YX5XL, server: full, client: none,
-    table_mapping_name: null, table_mapping_id: null, table_id: 134760}
+  access: {python_name: order_table, app_id: XMRUQCPLTDBOTEB6, server: full, client: none,
+    table_mapping_name: null, table_mapping_id: null, table_id: 135602}
+- name: temp
+  id: 135597
+  python_name: temp
+  columns: {}
+  access: {python_name: temp, app_id: XMRUQCPLTDBOTEB6, server: full, client: none,
+    table_mapping_name: null, table_mapping_id: null, table_id: 135597}
+- name: subaccounts
+  id: 135599
+  python_name: subaccounts
+  columns:
+    7b6FYI_IQ_o=:
+      name: name
+      type: string
+      admin_ui: {order: 0, width: 200}
+  access: {python_name: subaccounts, app_id: XMRUQCPLTDBOTEB6, server: full, client: search,
+    table_mapping_name: null, table_mapping_id: null, table_id: 135599}
+- name: assets
+  id: 135596
+  python_name: assets
+  columns:
+    ga6lWqQSPLw=:
+      name: name
+      type: string
+      admin_ui: {order: 0, width: 200}
+  access: {python_name: assets, app_id: XMRUQCPLTDBOTEB6, server: full, client: search,
+    table_mapping_name: null, table_mapping_id: null, table_id: 135596}
 - name: instruments
-  id: 134346
+  id: 135598
   python_name: instruments
   columns:
     aoGTuRGEXJM=:
       name: name
       type: string
       admin_ui: {order: 0, width: 200}
-  access: {python_name: instruments, app_id: FHOACK5GG74YX5XL, server: full, client: search,
-    table_mapping_name: null, table_mapping_id: null, table_id: 134346}
+  access: {python_name: instruments, app_id: XMRUQCPLTDBOTEB6, server: full, client: search,
+    table_mapping_name: null, table_mapping_id: null, table_id: 135598}
 - name: trade_execution
-  id: 134466
+  id: 135600
   python_name: trade_execution
   columns:
     aAegurmhC6Y=:
@@ -144,10 +146,36 @@ db_schema:
       name: best_limit
       type: bool
       admin_ui: {order: 8, width: 108}
-  access: {python_name: trade_execution, app_id: FHOACK5GG74YX5XL, server: full, client: full,
-    table_mapping_name: null, table_mapping_id: null, table_id: 134466}
+  access: {python_name: trade_execution, app_id: XMRUQCPLTDBOTEB6, server: full, client: full,
+    table_mapping_name: null, table_mapping_id: null, table_id: 135600}
+- name: Users
+  id: 135603
+  python_name: users
+  columns:
+    1pkMwyL4aKM=:
+      name: email
+      type: string
+      admin_ui: {order: 0, width: 200}
+    90GrF1QQuQY=:
+      name: password_hash
+      type: string
+      admin_ui: {order: 2, width: 200}
+    OKWdMdyxmAs=:
+      name: confirmed_email
+      type: bool
+      admin_ui: {order: 3, width: 200}
+    sbcl5YJi1_o=:
+      name: enabled
+      type: bool
+      admin_ui: {order: 1, width: 100}
+    syU8bbU8Nqg=:
+      name: last_login
+      type: datetime
+      admin_ui: {order: 4, width: 200}
+  access: {python_name: users, app_id: XMRUQCPLTDBOTEB6, server: full, client: none,
+    table_mapping_name: null, table_mapping_id: null, table_id: 135603}
 - name: overview_table
-  id: 134723
+  id: 135601
   python_name: overview_table
   columns:
     IZJoUNSl+7M=:
@@ -182,26 +210,6 @@ db_schema:
       name: nb_coins
       type: number
       admin_ui: {order: 6, width: 200}
-  access: {python_name: overview_table, app_id: FHOACK5GG74YX5XL, server: full, client: none,
-    table_mapping_name: null, table_mapping_id: null, table_id: 134723}
-- name: assets
-  id: 134344
-  python_name: assets
-  columns:
-    ga6lWqQSPLw=:
-      name: name
-      type: string
-      admin_ui: {order: 0, width: 200}
-  access: {python_name: assets, app_id: FHOACK5GG74YX5XL, server: full, client: search,
-    table_mapping_name: null, table_mapping_id: null, table_id: 134344}
-- name: subaccounts
-  id: 134445
-  python_name: subaccounts
-  columns:
-    7b6FYI_IQ_o=:
-      name: name
-      type: string
-      admin_ui: {order: 0, width: 200}
-  access: {python_name: subaccounts, app_id: FHOACK5GG74YX5XL, server: full, client: search,
-    table_mapping_name: null, table_mapping_id: null, table_id: 134445}
+  access: {python_name: overview_table, app_id: XMRUQCPLTDBOTEB6, server: full, client: none,
+    table_mapping_name: null, table_mapping_id: null, table_id: 135601}
 renamed: true
