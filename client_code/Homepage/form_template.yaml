@@ -18,9 +18,10 @@ components:
     layout_properties: {grid_position: 'ADVYGS,GZCYSA', full_width_row: true}
     components:
     - type: Plot
-      properties: {height: 238}
+      properties: {spacing_above: small, spacing_below: small, height: 287, visible: true,
+        tooltip: '', interactive: true}
       name: price_plot
-      layout_properties: {grid_position: 'QUNUSQ,RKDCFD'}
+      layout_properties: {grid_position: 'QUNUSQ,RKDCFD', full_width_row: true}
     - type: ColumnPanel
       properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
         wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
@@ -32,9 +33,10 @@ components:
         full_width_row: true
       components:
       - type: Plot
-        properties: {height: 238}
+        properties: {spacing_above: small, spacing_below: small, height: 286, visible: true,
+          tooltip: '', interactive: true}
         name: funding_plot
-        layout_properties: {grid_position: 'QUNUSQ,RKDCFD'}
+        layout_properties: {grid_position: 'QUNUSQ,RKDCFD', full_width_row: true}
   - type: ColumnPanel
     properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
       wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
@@ -46,9 +48,10 @@ components:
       full_width_row: true
     components:
     - type: Plot
-      properties: {height: 239}
+      properties: {spacing_above: small, spacing_below: small, height: 289, visible: true,
+        tooltip: '', interactive: true}
       name: imbalance_plot
-      layout_properties: {grid_position: 'QUNUSQ,RKDCFD'}
+      layout_properties: {grid_position: 'QUNUSQ,RKDCFD', full_width_row: true}
     - type: ColumnPanel
       properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
         wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
@@ -60,9 +63,10 @@ components:
         full_width_row: true
       components:
       - type: Plot
-        properties: {height: 237}
+        properties: {spacing_above: small, spacing_below: small, height: 285, visible: true,
+          tooltip: '', interactive: true}
         name: spread_plot
-        layout_properties: {grid_position: 'QUNUSQ,RKDCFD'}
+        layout_properties: {grid_position: 'QUNUSQ,RKDCFD', full_width_row: true}
   - type: ColumnPanel
     properties: {role: card, col_widths: '{}'}
     name: card_4
@@ -237,7 +241,7 @@ components:
   layout_properties: {slot: nav-right}
 - type: Label
   properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
-    text: Trading Dashboard, font_size: null, font: '', spacing_above: small, icon_align: left,
+    text: DNS Analysis, font_size: null, font: '', spacing_above: small, icon_align: left,
     spacing_below: small, italic: false, background: '', bold: false, underline: false,
     icon: ''}
   name: label_1

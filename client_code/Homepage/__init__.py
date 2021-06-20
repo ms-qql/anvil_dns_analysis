@@ -28,15 +28,15 @@ class Homepage(HomepageTemplate):
     self.instrument3_drop_down.items = instrument_list
     
     selected_values = self.init_coin() # list of 2 lists (asset & instruments)
-    #asset = selected_values[0] # list of assets
-    #instrument = selected_values[1] # list of unstruments
-
     print(selected_values)
-    #print(asset[1], instrument[2])
-
+    # Update Price Graph
     plot_data = anvil.server.call('update_price_chart',selected_values)
     self.price_plot.data = plot_data #get data from server
     self.price_plot.layout = {'title': 'Price (USD)','xaxis': {'title': 'date'}} # specify layout
+    # Update Funding Graph
+    plot_data = anvil.server.call('update_funding_chart',selected_values)
+    self.funding_plot.data = plot_data #get data from server
+    self.funding_plot.layout = {'title': 'Funding (%)','xaxis': {'title': 'date'}} # specify layout
     
   # -------------- Own functions ----------------------------------  
   
@@ -62,6 +62,10 @@ class Homepage(HomepageTemplate):
     plot_data = anvil.server.call('update_price_chart',selected_values)
     self.price_plot.data = plot_data #get data from server
     self.price_plot.layout = {'title': 'Price (USD)','xaxis': {'title': 'date'}} # specify layout
+    # Update Funding Graph
+    plot_data = anvil.server.call('update_funding_chart',selected_values)
+    self.funding_plot.data = plot_data #get data from server
+    self.funding_plot.layout = {'title': 'Funding (%)','xaxis': {'title': 'date'}} # specify layout
 
   def instrument1_drop_down_change(self, **event_args):
     """This method is called when an item is selected"""
@@ -76,6 +80,11 @@ class Homepage(HomepageTemplate):
   def asset2_drop_down_change(self, **event_args):
     """This method is called when an item is selected"""
     print('Asset2 changed!')
+    selected_values[0][1] = self.asset2_drop_down.selected_value # Change Asset 2 in list [asset,instrument]
+    # Update Funding Graph
+    plot_data = anvil.server.call('update_funding_chart',selected_values)
+    self.funding_plot.data = plot_data #get data from server
+    self.funding_plot.layout = {'title': 'Funding (%)','xaxis': {'title': 'date'}} # specify layout
 
   def instrument2_drop_down_change(self, **event_args):
     """This method is called when an item is selected"""
@@ -90,6 +99,11 @@ class Homepage(HomepageTemplate):
   def asset3_drop_down_change(self, **event_args):
     """This method is called when an item is selected"""
     print('Asset3 changed!')
+    selected_values[0][2] = self.asset3_drop_down.selected_value # Change Asset 3 in list [asset,instrument]
+    # Update Funding Graph
+    plot_data = anvil.server.call('update_funding_chart',selected_values)
+    self.funding_plot.data = plot_data #get data from server
+    self.funding_plot.layout = {'title': 'Funding (%)','xaxis': {'title': 'date'}} # specify layout
 
   def instrument3_drop_down_change(self, **event_args):
     """This method is called when an item is selected"""
@@ -101,9 +115,6 @@ class Homepage(HomepageTemplate):
     self.price_plot.data = plot_data #get data from server
     self.price_plot.layout = {'title': 'Price (USD)','xaxis': {'title': 'date'}} # specify layout
 
-  def drop_down_1_change(self, **event_args):
-    """This method is called when an item is selected"""
-    print('Trade Direction changed!')
   
 
 

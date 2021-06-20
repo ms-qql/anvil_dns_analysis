@@ -178,4 +178,54 @@ def update_price_chart(selected_values):
             name = coin3)
     data.append(trace) 
     return data
+
+# ---------------------------------------------------------------------------------
+# Update Funding Chart
+@anvil.server.callable
+def update_funding_chart(selected_values):
+    global ftx_api_key
+    global ftx_api_secret
+    
+    # Show PERP based fundings for 3 different assets
+    asset = selected_values[0] # list of assets
+    
+    client = _ftx.FtxClient(api_key=ftx_api_key, api_secret=ftx_api_secret)
+    interval = 3600 # '1h'
+    limit = 1000 # max. 1000 values
+    time_start = datetime.date(2021,6,1)
+    unix_start = time.mktime(time_start.timetuple())
+    time_end = datetime.datetime.now()
+    unix_end = time.mktime(time_end.timetuple())
+    
+    coin1 = asset[0] + '-PERP' #+ instrument[0]
+    coin2 = asset[1] + '-PERP' #+ instrument[0]
+    coin3 = asset[2] + '-PERP' #+ instrument[0]
+    
+    # Retrieve funding rates // NOTE: Test more specific funding per coin (also to reduce amount of data query)
+    df_fund = pd.DataFrame(client.get_funding_rates())
+    df_fund_coin1 = df_fund.loc[(df_fund['future'] == coin1)] # filter out current asset
+    df_fund_coin2 = df_fund.loc[(df_fund['future'] == coin2)] # filter out current asset
+    df_fund_coin3 = df_fund.loc[(df_fund['future'] == coin3)] # filter out current asset
+    
+    # Only provide data in plotly format; layout handled on client-side
+    data = []
+    trace = go.Scatter(
+            x = df_fund_coin1['time'],
+            y = df_fund_coin1['rate'],
+            mode = 'lines',
+            name = coin1)
+    data.append(trace)
+    trace = go.Scatter(
+            x = df_fund_coin2['time'],
+            y = df_fund_coin2['rate'],
+            mode = 'lines',
+            name = coin2)
+    data.append(trace)   
+    trace = go.Scatter(
+            x = df_fund_coin3['time'],
+            y = df_fund_coin3['rate'],
+            mode = 'lines',
+            name = coin3)
+    data.append(trace)
+    return data
   
