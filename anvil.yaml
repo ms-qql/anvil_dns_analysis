@@ -1,0 +1,207 @@
+dependencies: []
+services:
+- source: /runtime/services/tables.yml
+  client_config: {}
+  server_config: {}
+- source: /runtime/services/anvil/users.yml
+  client_config: {allow_signup: false, enable_automatically: true, use_email: true,
+    confirm_email: true}
+  server_config: {user_table: users}
+package_name: Trading_Dashboard
+allow_embedding: false
+name: Clone of Trading Dashboard
+runtime_options: {version: 2, client_version: '3', server_version: python3-full}
+metadata: {}
+startup_form: Homepage
+db_schema:
+- name: temp
+  id: 134345
+  python_name: temp
+  columns: {}
+  access: {python_name: temp, app_id: FHOACK5GG74YX5XL, server: full, client: none,
+    table_mapping_name: null, table_mapping_id: null, table_id: 134345}
+- name: Users
+  id: 135572
+  python_name: users
+  columns:
+    1pkMwyL4aKM=:
+      name: email
+      type: string
+      admin_ui: {order: 0, width: 200}
+    sbcl5YJi1_o=:
+      name: enabled
+      type: bool
+      admin_ui: {order: 1, width: 100}
+  access: {python_name: users, app_id: FHOACK5GG74YX5XL, server: full, client: none,
+    table_mapping_name: null, table_mapping_id: null, table_id: 135572}
+- name: trade_directions
+  id: 134342
+  python_name: trade_directions
+  columns:
+    Lw06epyYc4g=:
+      name: name
+      type: string
+      admin_ui: {order: 0, width: 200}
+  access: {python_name: trade_directions, app_id: FHOACK5GG74YX5XL, server: full,
+    client: search, table_mapping_name: null, table_mapping_id: null, table_id: 134342}
+- name: order_table
+  id: 134760
+  python_name: order_table
+  columns:
+    7zrTU+3RXA8=:
+      name: type
+      type: string
+      admin_ui: {order: 5, width: 200}
+    BpwTu2hSr0s=:
+      name: id
+      type: number
+      admin_ui: {order: 1, width: 200}
+    dBNhwiQYh0s=:
+      name: side
+      type: string
+      admin_ui: {order: 3, width: 200}
+    f+MTPjORKZw=:
+      name: limit_price_usd
+      type: number
+      admin_ui: {order: 2, width: 200}
+    m9Ergkiqscs=:
+      name: remaining_size
+      type: number
+      admin_ui: {order: 4, width: 200}
+    seHkqRPp99k=:
+      name: coin
+      type: string
+      admin_ui: {order: 0, width: 200}
+  access: {python_name: order_table, app_id: FHOACK5GG74YX5XL, server: full, client: none,
+    table_mapping_name: null, table_mapping_id: null, table_id: 134760}
+- name: instruments
+  id: 134346
+  python_name: instruments
+  columns:
+    aoGTuRGEXJM=:
+      name: name
+      type: string
+      admin_ui: {order: 0, width: 200}
+  access: {python_name: instruments, app_id: FHOACK5GG74YX5XL, server: full, client: search,
+    table_mapping_name: null, table_mapping_id: null, table_id: 134346}
+- name: trade_execution
+  id: 134466
+  python_name: trade_execution
+  columns:
+    aAegurmhC6Y=:
+      name: coin1
+      type: string
+      admin_ui: {order: 0, width: 81}
+    9hUXNl2ecEs=:
+      name: market_order
+      type: bool
+      admin_ui: {order: 9, width: 129}
+    t9sHo44Fv1g=:
+      name: reduce_only
+      type: bool
+      admin_ui: {order: 10, width: 131}
+    OG7bgVwb1v4=:
+      name: stop_loss
+      type: bool
+      admin_ui: {order: 12, width: 107}
+    492Ix5+gncU=:
+      name: current_position
+      type: number
+      admin_ui: {order: 3.5, width: 135}
+    LnoCNaaTy+E=:
+      name: take_profit
+      type: bool
+      admin_ui: {order: 11, width: 113}
+    SX4OVinOKUE=:
+      name: subaccount
+      type: string
+      admin_ui: {order: 6, width: 135}
+    OQ4j4pornvM=:
+      name: target_position
+      type: number
+      admin_ui: {order: 3, width: 131}
+    wvuhZm14Pwg=:
+      name: trade_direction
+      type: string
+      admin_ui: {order: 7, width: 134}
+    zUIYhThFMfk=:
+      name: limit_price
+      type: number
+      admin_ui: {order: 5, width: 127}
+    juo45+3jTgY=:
+      name: coin3
+      type: string
+      admin_ui: {order: 2, width: 96}
+    N7NcA7HYDg8=:
+      name: coin2
+      type: string
+      admin_ui: {order: 1, width: 83}
+    6fEoiiG4d4U=:
+      name: batch_size
+      type: number
+      admin_ui: {order: 4, width: 137}
+    radFQh0ugEo=:
+      name: best_limit
+      type: bool
+      admin_ui: {order: 8, width: 108}
+  access: {python_name: trade_execution, app_id: FHOACK5GG74YX5XL, server: full, client: full,
+    table_mapping_name: null, table_mapping_id: null, table_id: 134466}
+- name: overview_table
+  id: 134723
+  python_name: overview_table
+  columns:
+    IZJoUNSl+7M=:
+      name: funding_rate
+      type: number
+      admin_ui: {order: 5, width: 200}
+    Iv7B3TsgEFM=:
+      name: total_value_usd
+      type: number
+      admin_ui: {order: 7, width: 200}
+    JXyfpFddhCo=:
+      name: best_ask
+      type: number
+      admin_ui: {order: 3, width: 106}
+    SuLZVXdT3Vg=:
+      name: price_usd
+      type: number
+      admin_ui: {order: 1, width: 103}
+    YWQToAjS7wc=:
+      name: coin_spread
+      type: number
+      admin_ui: {order: 4, width: 200}
+    iFuAWOy3Ofk=:
+      name: coin
+      type: string
+      admin_ui: {order: 0, width: 88}
+    vczoiKt7knU=:
+      name: best_bid
+      type: number
+      admin_ui: {order: 2, width: 100}
+    xWSHEsofL78=:
+      name: nb_coins
+      type: number
+      admin_ui: {order: 6, width: 200}
+  access: {python_name: overview_table, app_id: FHOACK5GG74YX5XL, server: full, client: none,
+    table_mapping_name: null, table_mapping_id: null, table_id: 134723}
+- name: assets
+  id: 134344
+  python_name: assets
+  columns:
+    ga6lWqQSPLw=:
+      name: name
+      type: string
+      admin_ui: {order: 0, width: 200}
+  access: {python_name: assets, app_id: FHOACK5GG74YX5XL, server: full, client: search,
+    table_mapping_name: null, table_mapping_id: null, table_id: 134344}
+- name: subaccounts
+  id: 134445
+  python_name: subaccounts
+  columns:
+    7b6FYI_IQ_o=:
+      name: name
+      type: string
+      admin_ui: {order: 0, width: 200}
+  access: {python_name: subaccounts, app_id: FHOACK5GG74YX5XL, server: full, client: search,
+    table_mapping_name: null, table_mapping_id: null, table_id: 134445}
+renamed: true
