@@ -289,3 +289,7 @@ components:
     icon: ''}
   name: label_1
   layout_properties: {slot: title}
+- type: Timer
+  properties: {interval: 3600}
+  name: funding_query_timer
+  event_bindings: {tick: funding_query_timer_tick}

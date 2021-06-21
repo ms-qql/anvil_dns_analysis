@@ -248,7 +248,7 @@ def update_funding_table(selected_values):
     #df_funding_old = pd.DataFrame.from_dict(dict_funding_old)
     #print(df_funding_old)
     
-    # Retrieve funding rates // NOTE: Test more specific funding per coin (also to reduce amount of data query)
+    # Retrieve funding rates
     df_fund = pd.DataFrame(client.get_funding_rates())
     #print(df_fund)
     filt = (df_fund['time'] == df_fund['time'].max()) # Pick latest entries
@@ -259,8 +259,6 @@ def update_funding_table(selected_values):
     df_fund_temp = df_fund_temp[df_fund_temp['future'].isin(col_name)] # filter coins which are in data table
     #print('New funding rates - filtered:')
     #print(df_fund_temp)
-    #df_temp = df_latest['future'].replace({'-PERP': ''}, regex=True)
-    #df_latest.loc['future'] = df_temp
     df_fund_latest = df_fund_temp.transpose()
     #print('New funding rates - transposed:')
     #print(df_fund_latest)   
@@ -269,19 +267,11 @@ def update_funding_table(selected_values):
     df_fund_latest.columns = fund_new_header #set the header row as the df header
     df_fund_latest['time']=df_fund_latest.iloc[1][1]
     df_fund_latest = df_fund_latest.iloc[0] #take the data less the header row
+    dict_fund_latest=df_fund_latest.to_dict() # converting to dict
     print('Latest funding rates - row:')
-    print(df_fund_latest)
+    print(dict_fund_latest)  
+    app_tables.funding.add_row(**dict_fund_latest) # Add row to funding data table
     
-    
-    # Add new prices to dataframe
-    #last_date_funding = dateutil.parser.parse(df_funding_old.iloc[-1]['time'])
-    
-    #last_date_new_prices = df_new_prices.iloc[-1]['Date']
-    #delta_days = (last_date_new_prices - last_date_prices).days # Calculate the Delta days as Integer
-    #df_extract = df_new_prices.tail(delta_days) # Extract the missing days from df_longterm
-    #df_prices = df_prices.append(df_extract, ignore_index = True)
-
-
     return
 
 # ---------------------------------------------------------------------------------------------
