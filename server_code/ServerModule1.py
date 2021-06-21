@@ -230,33 +230,50 @@ def update_funding_table(selected_values):
     asset = selected_values[0] # list of assets
     
     client = _ftx.FtxClient(api_key=ftx_api_key, api_secret=ftx_api_secret)
-    interval = 3600 # '1h'
-    limit = 1000 # max. 1000 values
-    time_start = datetime.date(2021,6,1)
-    unix_start = time.mktime(time_start.timetuple())
-    time_end = datetime.datetime.now()
-    unix_end = time.mktime(time_end.timetuple())
-    
-    coin1 = asset[0] + '-PERP' #+ instrument[0]
-    coin2 = asset[1] + '-PERP' #+ instrument[0]
-    coin3 = asset[2] + '-PERP' #+ instrument[0]
-    
-    # Retrieve funding rates // NOTE: Test more specific funding per coin (also to reduce amount of data query)
-    df_fund = pd.DataFrame(client.get_funding_rates())
-    df_fund_coin1 = df_fund.loc[(df_fund['future'] == coin1)] # filter out current asset
-    df_fund_coin2 = df_fund.loc[(df_fund['future'] == coin2)] # filter out current asset
-    df_fund_coin3 = df_fund.loc[(df_fund['future'] == coin3)] # filter out current asset
-    print(df_fund_coin1, df_fund_coin2, df_fund_coin3)
  
     # Read current funding table
     funding_old = app_tables.funding.search()
-    # For each row, pull out only the data we want to put into pandas
-    dict_funding_old = [{'time': r['time'], 'BTC': r['BTC'], 'ETH': r['ETH'], 'LINK': r['LINK']} for r in funding_old]
-    df_funding_old = pd.DataFrame.from_dict(dict_funding_old)
-    print(df_funding_old.columns)   
+    
+    # extract column names and store as list
+    funding_columns = app_tables.funding.list_columns()
+    print(funding_columns[0]['name'])
+    col_name = []
+    for i in range(len(funding_columns)):
+      #print(funding_columns[i]['name'])
+      col_name_add = funding_columns[i]['name']
+      col_name.append(col_name_add)
+    #dict_funding_old = [{'time': r['time'], 'BTC': r['BTC'], 'ETH': r['ETH'], 'LINK': r['LINK']} for r in funding_old]
+    
+    #df_funding_old = pd.DataFrame.from_dict(dict_funding_old)
+    #print(df_funding_old)
+    
+    # Retrieve funding rates // NOTE: Test more specific funding per coin (also to reduce amount of data query)
+    df_fund = pd.DataFrame(client.get_funding_rates())
+    #print(df_fund)
+    filt = (df_fund['time'] == df_fund['time'].max()) # Pick latest entries
+    df_fund_temp = df_fund.loc[filt]
+    df_fund_temp['future'] = df_fund_temp['future'].replace({'-PERP': ''}, regex=True) # delete PERP add-on  
+    print('New funding rates:')
+    print(df_fund_temp)
+    df_fund_temp = df_fund_temp[df_fund_temp['future'].isin(funding_columns)] # filter coins which are in data table
+    print('New funding rates - filtered:')
+    print(df_fund_temp)
+    #df_temp = df_latest['future'].replace({'-PERP': ''}, regex=True)
+    #df_latest.loc['future'] = df_temp
+    df_fund_latest = df_fund_temp.transpose()
+    print('New funding rates - transposed:')
+    print(df_fund_latest)   
+    fund_new_header = df_fund_latest.iloc[0] #grab the first row for the header
+    df_fund_latest = df_fund_latest[1:] #take the data less the header row
+    df_fund_latest.columns = fund_new_header #set the header row as the df header
+    #df_fund_latest['time']=df_fund_latest.iloc[1][1]
+    df_fund_latest = df_fund_latest.iloc[0] #take the data less the header row
+    
+    print(df_fund_latest)
+    
     
     # Add new prices to dataframe
-    last_date_funding = dateutil.parser.parse(df_funding_old.iloc[-1]['time'])
+    #last_date_funding = dateutil.parser.parse(df_funding_old.iloc[-1]['time'])
     
     #last_date_new_prices = df_new_prices.iloc[-1]['Date']
     #delta_days = (last_date_new_prices - last_date_prices).days # Calculate the Delta days as Integer
