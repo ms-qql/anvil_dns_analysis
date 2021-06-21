@@ -243,6 +243,7 @@ def update_funding_table(selected_values):
       col_name_add = funding_columns[i]['name']
       col_name.append(col_name_add)
     #dict_funding_old = [{'time': r['time'], 'BTC': r['BTC'], 'ETH': r['ETH'], 'LINK': r['LINK']} for r in funding_old]
+    print(col_name)
     
     #df_funding_old = pd.DataFrame.from_dict(dict_funding_old)
     #print(df_funding_old)
@@ -253,22 +254,22 @@ def update_funding_table(selected_values):
     filt = (df_fund['time'] == df_fund['time'].max()) # Pick latest entries
     df_fund_temp = df_fund.loc[filt]
     df_fund_temp['future'] = df_fund_temp['future'].replace({'-PERP': ''}, regex=True) # delete PERP add-on  
-    print('New funding rates:')
-    print(df_fund_temp)
-    df_fund_temp = df_fund_temp[df_fund_temp['future'].isin(funding_columns)] # filter coins which are in data table
-    print('New funding rates - filtered:')
-    print(df_fund_temp)
+    #print('New funding rates:')
+    #print(df_fund_temp)
+    df_fund_temp = df_fund_temp[df_fund_temp['future'].isin(col_name)] # filter coins which are in data table
+    #print('New funding rates - filtered:')
+    #print(df_fund_temp)
     #df_temp = df_latest['future'].replace({'-PERP': ''}, regex=True)
     #df_latest.loc['future'] = df_temp
     df_fund_latest = df_fund_temp.transpose()
-    print('New funding rates - transposed:')
-    print(df_fund_latest)   
+    #print('New funding rates - transposed:')
+    #print(df_fund_latest)   
     fund_new_header = df_fund_latest.iloc[0] #grab the first row for the header
     df_fund_latest = df_fund_latest[1:] #take the data less the header row
     df_fund_latest.columns = fund_new_header #set the header row as the df header
-    #df_fund_latest['time']=df_fund_latest.iloc[1][1]
+    df_fund_latest['time']=df_fund_latest.iloc[1][1]
     df_fund_latest = df_fund_latest.iloc[0] #take the data less the header row
-    
+    print('Latest funding rates - row:')
     print(df_fund_latest)
     
     
