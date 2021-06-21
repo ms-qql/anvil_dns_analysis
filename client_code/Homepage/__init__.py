@@ -50,6 +50,8 @@ class Homepage(HomepageTemplate):
     instrument3 = '1231'
     return [asset1, asset2, asset3], [instrument1, instrument2, instrument3] 
       
+
+    
   # -------------- Event functions ----------------------------------    
   
   def asset1_drop_down_change(self, **event_args):

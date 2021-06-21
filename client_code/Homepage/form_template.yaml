@@ -247,7 +247,7 @@ components:
         files: []
         foreground: ''
         visible: true
-        text: Upload
+        text: Upload Funding
         font_size: null
         font: ''
         spacing_above: small

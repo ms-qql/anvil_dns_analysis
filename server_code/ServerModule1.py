@@ -182,8 +182,45 @@ def update_price_chart(selected_values):
 
 # ---------------------------------------------------------------------------------
 # Update Funding Chart
+
+@anvil.server.callable
+def read_funding_table():
+  return app_tables.funding.search()
+
 @anvil.server.callable
 def update_funding_chart(selected_values):
+  # Get the data from our server function, and store it as 'db_funding'
+  db_funding = read_funding_table()
+
+  asset = selected_values[0] # list of assets
+  coin1 = asset[0]
+  coin2 = asset[1]
+  coin3 = asset[2]
+    
+  data = []
+  trace = go.Scatter(
+    x = [x['time'] for x in db_funding],
+    y = [x[coin1] for x in db_funding],
+    mode = 'lines',
+    name = coin1)
+  data.append(trace)
+  trace = go.Scatter(
+    x = [x['time'] for x in db_funding],
+    y = [x[coin2] for x in db_funding],
+    mode = 'lines',
+    name = coin2)
+  data.append(trace)
+  trace = go.Scatter(
+    x = [x['time'] for x in db_funding],
+    y = [x[coin3] for x in db_funding],
+    mode = 'lines',
+    name = coin3)
+  data.append(trace)
+  return data
+
+
+@anvil.server.callable
+def update_funding_table(selected_values):
     global ftx_api_key
     global ftx_api_secret
     
@@ -207,28 +244,9 @@ def update_funding_chart(selected_values):
     df_fund_coin1 = df_fund.loc[(df_fund['future'] == coin1)] # filter out current asset
     df_fund_coin2 = df_fund.loc[(df_fund['future'] == coin2)] # filter out current asset
     df_fund_coin3 = df_fund.loc[(df_fund['future'] == coin3)] # filter out current asset
-    
-    # Only provide data in plotly format; layout handled on client-side
-    data = []
-    trace = go.Scatter(
-            x = df_fund_coin1['time'],
-            y = df_fund_coin1['rate'],
-            mode = 'lines',
-            name = coin1)
-    data.append(trace)
-    trace = go.Scatter(
-            x = df_fund_coin2['time'],
-            y = df_fund_coin2['rate'],
-            mode = 'lines',
-            name = coin2)
-    data.append(trace)   
-    trace = go.Scatter(
-            x = df_fund_coin3['time'],
-            y = df_fund_coin3['rate'],
-            mode = 'lines',
-            name = coin3)
-    data.append(trace)
-    return data
+ 
+
+    return
 
 # ---------------------------------------------------------------------------------------------
 # Automatically load data table by csv file
@@ -245,4 +263,4 @@ def store_data(file):
       # d is now a dict of {columnname -> value} for this row
       # We use Python's **kwargs syntax to pass the whole dict as
       # keyword arguments
-      app_tables.my_table_name.add_row(**d) 
+      app_tables.funding.add_row(**d) 
