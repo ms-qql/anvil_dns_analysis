@@ -10,6 +10,44 @@ runtime_options: {version: 2, client_version: '3', server_version: python3-full}
 metadata: {}
 startup_form: Homepage
 db_schema:
+- name: funding
+  id: 135868
+  python_name: funding
+  columns:
+    09Kul+J2pQA=:
+      name: AAVE
+      type: number
+      admin_ui: {order: 1, width: 200}
+    C5sFqfDuTVw=:
+      name: ADA
+      type: number
+      admin_ui: {order: 2, width: 200}
+    FzZkZHaRHog=:
+      name: BTC
+      type: number
+      admin_ui: {order: 3, width: 200}
+    QVTMs6WPABo=:
+      name: date
+      type: datetime
+      admin_ui: {order: 0, width: 200}
+    RarU_P3PjnI=:
+      name: ETH
+      type: number
+      admin_ui: {order: 4, width: 200}
+    V19rpsxi9cs=:
+      name: MATIC
+      type: number
+      admin_ui: {order: 7, width: 200}
+    XJbTlQjsnqo=:
+      name: DOT
+      type: number
+      admin_ui: {order: 5, width: 200}
+    sLgKnroHJEk=:
+      name: LINK
+      type: number
+      admin_ui: {order: 6, width: 200}
+  access: {python_name: funding, app_id: XMRUQCPLTDBOTEB6, server: full, client: none,
+    table_mapping_name: null, table_mapping_id: null, table_id: 135868}
 - name: assets
   id: 135596
   python_name: assets
