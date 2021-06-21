@@ -15,6 +15,8 @@ import json
 import numpy as np
 import pandas as pd
 import datetime
+import dateutil.parser
+#from datetime import datetime, date, timedelta
 import time
 import plotly.graph_objects as go
 from . import _exchange_import
@@ -245,6 +247,23 @@ def update_funding_table(selected_values):
     df_fund_coin2 = df_fund.loc[(df_fund['future'] == coin2)] # filter out current asset
     df_fund_coin3 = df_fund.loc[(df_fund['future'] == coin3)] # filter out current asset
  
+    # Read current funding table
+    funding_old = app_tables.funding.search()
+    # For each row, pull out only the data we want to put into pandas
+    dict_funding_old = [{'time': r['time'], 'BTC': r['BTC'], 'ETH': r['ETH'], 'LINK': r['LINK']} for r in funding_old]
+    df_funding_old = pd.DataFrame.from_dict(dict_funding_old)
+    print(df_funding_old)   
+    
+    # Add new prices to dataframe
+    last_date = dateutil.parser.parse(df_funding_old.iloc[-1]['time'])
+    #last_date = datetime.datetime.strptime(df_funding_old.iloc[-1]['time'], '%Y-%m-%dT%H::%M::%S.%f') #"%Y-%m-%dT%H:%M:%S+%f") #"%d.%m.%y") # Convert to datetime object
+    print(last_date)
+    
+    #last_date_new_prices = df_new_prices.iloc[-1]['Date']
+    #delta_days = (last_date_new_prices - last_date_prices).days # Calculate the Delta days as Integer
+    #df_extract = df_new_prices.tail(delta_days) # Extract the missing days from df_longterm
+    #df_prices = df_prices.append(df_extract, ignore_index = True)
+
 
     return
 
