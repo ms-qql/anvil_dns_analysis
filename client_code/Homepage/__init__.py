@@ -115,6 +115,12 @@ class Homepage(HomepageTemplate):
     self.price_plot.data = plot_data #get data from server
     self.price_plot.layout = {'title': 'Price (USD)','xaxis': {'title': 'date'}} # specify layout
 
+  def funding_loader_change(self, file, **event_args):
+    """This method is called when a new file is loaded into this FileLoader"""
+    anvil.server.call('store_data',file)
+    alert('check the Data Tables in the IDE', title='records have been added to your data table')
+
+
   
 
 

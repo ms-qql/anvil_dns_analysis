@@ -10,6 +10,7 @@ import anvil.tables as tables
 import anvil.tables.query as q
 from anvil.tables import app_tables
 import anvil.server
+import anvil.media
 import json
 import numpy as np
 import pandas as pd
@@ -228,4 +229,20 @@ def update_funding_chart(selected_values):
             name = coin3)
     data.append(trace)
     return data
-  
+
+# ---------------------------------------------------------------------------------------------
+# Automatically load data table by csv file
+# REPLACE 'my_table_name' by real table name; click option to automatically add missing columns
+@anvil.server.callable
+def store_data(file):
+  with anvil.media.TempFile(file) as file_name:
+    if file.content_type == 'text/csv':
+      df = pd.read_csv(file_name)
+    else:
+      df = pd.read_excel(file_name)
+    df = df.replace({pd.np.nan: None})
+    for d in df.to_dict(orient="records"):
+      # d is now a dict of {columnname -> value} for this row
+      # We use Python's **kwargs syntax to pass the whole dict as
+      # keyword arguments
+      app_tables.my_table_name.add_row(**d) 

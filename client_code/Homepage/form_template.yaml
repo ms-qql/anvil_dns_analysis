@@ -228,6 +228,41 @@ components:
       name: instrument3_drop_down
       layout_properties: {grid_position: 'YBOZOC,PHVEPT'}
       event_bindings: {change: instrument3_drop_down_change}
+    - type: Label
+      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
+        visible: true, text: 'Initial Setup:', font_size: null, font: '', spacing_above: small,
+        icon_align: left, spacing_below: small, italic: true, background: '', bold: false,
+        underline: false, icon: ''}
+      name: setup_label
+      layout_properties: {grid_position: 'QAXORE,BVDEUE'}
+    - type: FileLoader
+      properties:
+        role: raised
+        show_state: true
+        align: center
+        tooltip: ''
+        border: ''
+        file_types: null
+        enabled: true
+        files: []
+        foreground: ''
+        visible: true
+        text: Upload
+        font_size: null
+        font: ''
+        spacing_above: small
+        icon_align: left
+        spacing_below: small
+        italic: false
+        file: null
+        background: ''
+        bold: false
+        underline: false
+        multiple: false
+        icon: fa:upload
+      name: funding_loader
+      layout_properties: {grid_position: 'UZYRHO,LOTYIW'}
+      event_bindings: {change: funding_loader_change}
   - type: ColumnPanel
     properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
       wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',

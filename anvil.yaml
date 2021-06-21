@@ -2,7 +2,7 @@ dependencies: []
 services:
 - source: /runtime/services/tables.yml
   client_config: {}
-  server_config: {}
+  server_config: {auto_create_missing_columns: true}
 package_name: Trading_Dashboard
 allow_embedding: false
 name: DNS Analysis
@@ -10,6 +10,172 @@ runtime_options: {version: 2, client_version: '3', server_version: python3-full}
 metadata: {}
 startup_form: Homepage
 db_schema:
+- name: my_table_name
+  id: 135930
+  python_name: my_table_name
+  columns:
+    Cbqg9Wo+kCc=:
+      name: DOGE
+      type: number
+      admin_ui: {order: 26, width: 200}
+    302pz5pLAVk=:
+      name: THETA
+      type: number
+      admin_ui: {order: 24, width: 200}
+    rPkSlpD8dEs=:
+      name: ETH
+      type: number
+      admin_ui: {order: 10, width: 200}
+    q_PcfZKyzpA=:
+      name: BTMX
+      type: number
+      admin_ui: {order: 28, width: 200}
+    VsRD4RL8vXA=:
+      name: BSV
+      type: number
+      admin_ui: {order: 20, width: 200}
+    apD6cqCyYrU=:
+      name: date
+      type: datetime
+      admin_ui: {order: 39, width: 200}
+    0Kl+oVdLsQ4=:
+      name: XAUT
+      type: number
+      admin_ui: {order: 38, width: 200}
+    jxz3eKVvSQ4=:
+      name: XTZ
+      type: number
+      admin_ui: {order: 27, width: 200}
+    NvEbGbluN2Q=:
+      name: DRGN
+      type: number
+      admin_ui: {order: 18, width: 200}
+    ENVL59mrngg=:
+      name: USDT
+      type: number
+      admin_ui: {order: 35, width: 200}
+    tHNSbq34Rdo=:
+      name: Time
+      type: string
+      admin_ui: {order: 30, width: 200}
+    NQ9yXg+3hhc=:
+      name: EOS
+      type: number
+      admin_ui: {order: 31, width: 200}
+    qEd_PRnlriM=:
+      name: YFI
+      type: number
+      admin_ui: {order: 2, width: 200}
+    sWXYqsRDGCg=:
+      name: ADA
+      type: number
+      admin_ui: {order: 37, width: 200}
+    8gOI5h+MCfc=:
+      name: Index
+      type: number
+      admin_ui: {order: 14, width: 200}
+    XfHgFh82aD0=:
+      name: LINK
+      type: number
+      admin_ui: {order: 22, width: 200}
+    CFPh0IaC6Yk=:
+      name: BCH
+      type: number
+      admin_ui: {order: 6, width: 200}
+    MDzXKlQZB1k=:
+      name: SOL
+      type: number
+      admin_ui: {order: 8, width: 200}
+    ZvBpWKphqTU=:
+      name: PAXG
+      type: number
+      admin_ui: {order: 25, width: 200}
+    jxKfxu_T0Mk=:
+      name: AVAX
+      type: number
+      admin_ui: {order: 16, width: 200}
+    9rlM36G_X+k=:
+      name: BAL
+      type: number
+      admin_ui: {order: 17, width: 200}
+    tE2d7hn6Pfw=:
+      name: COMP
+      type: number
+      admin_ui: {order: 4, width: 200}
+    CKLvt0y3tCU=:
+      name: OKB
+      type: number
+      admin_ui: {order: 7, width: 200}
+    U58oan3Pp0o=:
+      name: ALGO
+      type: number
+      admin_ui: {order: 33, width: 200}
+    XlrArUdiyuI=:
+      name: DOT
+      type: number
+      admin_ui: {order: 3, width: 200}
+    x7wPUdJelIQ=:
+      name: 1INCH
+      type: number
+      admin_ui: {order: 23, width: 200}
+    gW8CoEA0BQw=:
+      name: UNI
+      type: number
+      admin_ui: {order: 40, width: 200}
+    _thk4cEMIlQ=:
+      name: FIL
+      type: number
+      admin_ui: {order: 32, width: 200}
+    ON2R3IUXLLc=:
+      name: BNB
+      type: number
+      admin_ui: {order: 12, width: 200}
+    toSVwuQM9SQ=:
+      name: TRX
+      type: number
+      admin_ui: {order: 5, width: 200}
+    aiW5hoojCGM=:
+      name: SXP
+      type: number
+      admin_ui: {order: 15, width: 200}
+    XgoUVGNjUTs=:
+      name: XRP
+      type: number
+      admin_ui: {order: 19, width: 200}
+    m1rf8FHx_YA=:
+      name: AAVE
+      type: number
+      admin_ui: {order: 21, width: 200}
+    oa3RurvtyF8=:
+      name: CREAM
+      type: number
+      admin_ui: {order: 36, width: 200}
+    FOKDTry489g=:
+      name: BTC
+      type: number
+      admin_ui: {order: 9, width: 200}
+    q7vbka0zmgA=:
+      name: SUSHI
+      type: number
+      admin_ui: {order: 34, width: 200}
+    gjC7isz7gk0=:
+      name: ATOM
+      type: number
+      admin_ui: {order: 39, width: 200}
+    2C5gSoJZTTs=:
+      name: OMG
+      type: number
+      admin_ui: {order: 11, width: 200}
+    pdVS85Z9gYY=:
+      name: WAVES
+      type: number
+      admin_ui: {order: 29, width: 200}
+    vRQL8qsFYWE=:
+      name: TRYB
+      type: number
+      admin_ui: {order: 13, width: 200}
+  access: {python_name: my_table_name, app_id: XMRUQCPLTDBOTEB6, server: full, client: none,
+    table_mapping_name: null, table_mapping_id: null, table_id: 135930}
 - name: funding
   id: 135868
   python_name: funding
