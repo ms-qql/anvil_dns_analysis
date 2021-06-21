@@ -253,7 +253,7 @@ def update_funding_table(selected_values):
     # For each row, pull out only the data we want to put into pandas
     dict_funding_old = [{'time': r['time'], 'BTC': r['BTC'], 'ETH': r['ETH'], 'LINK': r['LINK']} for r in funding_old]
     df_funding_old = pd.DataFrame.from_dict(dict_funding_old)
-    #print(df_funding_old)   
+    print(df_funding_old.columns)   
     
     # Add new prices to dataframe
     last_date_funding = dateutil.parser.parse(df_funding_old.iloc[-1]['time'])
