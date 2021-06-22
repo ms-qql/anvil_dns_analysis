@@ -274,18 +274,17 @@ def update_funding_table():
     
     return
 
-'''
 @anvil.server.callable
 @anvil.server.background_task
 def update_price_perp_table():
     global ftx_api_key
     global ftx_api_secret
-    
-    # Show PERP based fundings for 3 different assets
-    #asset = selected_values[0] # list of assets
-    
-    client = _ftx.FtxClient(api_key=ftx_api_key, api_secret=ftx_api_secret)
  
+    # current date and time
+    time_now = datetime.datetime.now()
+    #print(time_now)
+    dict_price_latest = {'startTime': time_now}
+    
     # Read current funding table
     price_old = app_tables.price_perp.search()
     
@@ -294,40 +293,27 @@ def update_price_perp_table():
     print(price_columns[0]['name'])
     col_name = []
     for i in range(len(price_columns)):
-      #print(price_columns[i]['name'])
       col_name_add = price_columns[i]['name']
       col_name.append(col_name_add)
-    #dict_funding_old = [{'time': r['time'], 'BTC': r['BTC'], 'ETH': r['ETH'], 'LINK': r['LINK']} for r in funding_old]
     print(col_name)
     
-    #df_funding_old = pd.DataFrame.from_dict(dict_funding_old)
-    #print(df_funding_old)
-    
     # Retrieve prices
-    df_fund = pd.DataFrame(client.get_funding_rates())
-    #print(df_fund)
-    filt = (df_fund['time'] == df_fund['time'].max()) # Pick latest entries
-    df_fund_temp = df_fund.loc[filt]
-    df_fund_temp['future'] = df_fund_temp['future'].replace({'-PERP': ''}, regex=True) # delete PERP add-on  
-    #print('New funding rates:')
-    #print(df_fund_temp)
-    df_fund_temp = df_fund_temp[df_fund_temp['future'].isin(col_name)] # filter coins which are in data table
-    #print('New funding rates - filtered:')
-    #print(df_fund_temp)
-    df_fund_latest = df_fund_temp.transpose()
-    #print('New funding rates - transposed:')
-    #print(df_fund_latest)   
-    fund_new_header = df_fund_latest.iloc[0] #grab the first row for the header
-    df_fund_latest = df_fund_latest[1:] #take the data less the header row
-    df_fund_latest.columns = fund_new_header #set the header row as the df header
-    df_fund_latest['time']=df_fund_latest.iloc[1][1]
-    df_fund_latest = df_fund_latest.iloc[0] #take the data less the header row
-    dict_fund_latest=df_fund_latest.to_dict() # converting to dict
-    print('Latest funding rates - row:')
-    print(dict_fund_latest)  
-    app_tables.funding.add_row(**dict_fund_latest) # Add row to funding data table
-    
-    return  '''
+    for i in range(len(price_columns)):
+      asset = price_columns[i]['name']
+      coin = asset + '-' + 'PERP'
+      #print(coin)
+      try:
+          price = client.get_market(coin)
+          # Extracting specific keys from dictionary
+          price_temp = dict((k, price[k]) for k in ['last'] if k in price)
+          price_temp[asset] = price_temp.pop('last') # Change key to asset name
+          dict_price_latest.update(price_temp) # Add to pricing dict
+      except:
+          pass
+    print(dict_price_latest)
+    #app_tables.price_perp.add_row(**dict_price_latest) # Add row to pricing data table
+
+    return
 
 # ---------------------------------------------------------------------------------------------
 # Automatically load data table by csv file
