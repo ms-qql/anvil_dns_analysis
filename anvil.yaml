@@ -37,6 +37,12 @@ db_schema:
       admin_ui: {order: 0, width: 200}
   access: {python_name: instruments, app_id: XMRUQCPLTDBOTEB6, server: full, client: search,
     table_mapping_name: null, table_mapping_id: null, table_id: 135598}
+- name: price_0625
+  id: 136240
+  python_name: price_0625
+  columns: {}
+  access: {python_name: price_0625, app_id: XMRUQCPLTDBOTEB6, server: full, client: none,
+    table_mapping_name: null, table_mapping_id: null, table_id: 136240}
 - name: funding
   id: 135868
   python_name: funding
@@ -203,4 +209,16 @@ db_schema:
       admin_ui: {order: 8, width: 200}
   access: {python_name: funding, app_id: XMRUQCPLTDBOTEB6, server: full, client: full,
     table_mapping_name: null, table_mapping_id: null, table_id: 135868}
+- name: price_perp
+  id: 136239
+  python_name: price_perp
+  columns: {}
+  access: {python_name: price_perp, app_id: XMRUQCPLTDBOTEB6, server: full, client: none,
+    table_mapping_name: null, table_mapping_id: null, table_id: 136239}
+- name: price_0924
+  id: 136241
+  python_name: price_0924
+  columns: {}
+  access: {python_name: price_0924, app_id: XMRUQCPLTDBOTEB6, server: full, client: none,
+    table_mapping_name: null, table_mapping_id: null, table_id: 136241}
 renamed: true
