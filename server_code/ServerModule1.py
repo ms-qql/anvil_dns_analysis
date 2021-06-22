@@ -280,9 +280,9 @@ def update_price_perp_table():
     global ftx_api_key
     global ftx_api_secret
  
+    client = _ftx.FtxClient(api_key=ftx_api_key, api_secret=ftx_api_secret)
     # current date and time
     time_now = datetime.datetime.now()
-    #print(time_now)
     dict_price_latest = {'startTime': time_now}
     
     # Read current funding table
@@ -295,23 +295,26 @@ def update_price_perp_table():
     for i in range(len(price_columns)):
       col_name_add = price_columns[i]['name']
       col_name.append(col_name_add)
+    print('Column names:')
     print(col_name)
     
     # Retrieve prices
-    for i in range(len(price_columns)):
-      asset = price_columns[i]['name']
+    for i in range(len(col_name)):
+      asset = col_name[i]#['name']
       coin = asset + '-' + 'PERP'
-      #print(coin)
+      print('Coin name: ', coin)
       try:
           price = client.get_market(coin)
+          #print(price)
           # Extracting specific keys from dictionary
           price_temp = dict((k, price[k]) for k in ['last'] if k in price)
           price_temp[asset] = price_temp.pop('last') # Change key to asset name
+          print('Price update :', price_temp[asset])
           dict_price_latest.update(price_temp) # Add to pricing dict
       except:
           pass
     print(dict_price_latest)
-    #app_tables.price_perp.add_row(**dict_price_latest) # Add row to pricing data table
+    app_tables.price_perp.add_row(**dict_price_latest) # Add row to pricing data table
 
     return
 
