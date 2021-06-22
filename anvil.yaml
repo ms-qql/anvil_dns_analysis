@@ -5,6 +5,12 @@ scheduled_tasks:
     every: hour
     at: {minute: 3}
   job_id: KNJSCIUR
+- task_name: update_price_perp_table
+  time_spec:
+    n: 1
+    every: hour
+    at: {minute: 4}
+  job_id: VLQSYSYF
 dependencies: []
 services:
 - source: /runtime/services/tables.yml
@@ -41,10 +47,6 @@ db_schema:
   id: 136239
   python_name: price_perp
   columns:
-    C2sHCALJ9_E=:
-      name: 'Unnamed: 0'
-      type: number
-      admin_ui: {order: 26, width: 200}
     MI45JE9ayxw=:
       name: LINK
       type: number

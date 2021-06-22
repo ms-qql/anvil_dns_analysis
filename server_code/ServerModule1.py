@@ -227,9 +227,6 @@ def update_funding_table():
     global ftx_api_key
     global ftx_api_secret
     
-    # Show PERP based fundings for 3 different assets
-    #asset = selected_values[0] # list of assets
-    
     client = _ftx.FtxClient(api_key=ftx_api_key, api_secret=ftx_api_secret)
  
     # Read current funding table
@@ -283,7 +280,8 @@ def update_price_perp_table():
     client = _ftx.FtxClient(api_key=ftx_api_key, api_secret=ftx_api_secret)
     # current date and time
     time_now = datetime.datetime.now()
-    dict_price_latest = {'startTime': time_now}
+    time_now_str = time_now.strftime("%d-%m-%YT%H:%M:%S.%f")
+    dict_price_latest = {'time': time_now_str}
     
     # Read current funding table
     price_old = app_tables.price_perp.search()
@@ -295,6 +293,7 @@ def update_price_perp_table():
     for i in range(len(price_columns)):
       col_name_add = price_columns[i]['name']
       col_name.append(col_name_add)
+    col_name.remove('time') # Remove time column, as it will be added with new request
     print('Column names:')
     print(col_name)
     
@@ -305,7 +304,6 @@ def update_price_perp_table():
       print('Coin name: ', coin)
       try:
           price = client.get_market(coin)
-          #print(price)
           # Extracting specific keys from dictionary
           price_temp = dict((k, price[k]) for k in ['last'] if k in price)
           price_temp[asset] = price_temp.pop('last') # Change key to asset name
