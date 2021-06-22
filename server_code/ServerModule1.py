@@ -222,12 +222,13 @@ def update_funding_chart(selected_values):
 
 
 @anvil.server.callable
-def update_funding_table(selected_values):
+@anvil.server.background_task
+def update_funding_table():
     global ftx_api_key
     global ftx_api_secret
     
     # Show PERP based fundings for 3 different assets
-    asset = selected_values[0] # list of assets
+    #asset = selected_values[0] # list of assets
     
     client = _ftx.FtxClient(api_key=ftx_api_key, api_secret=ftx_api_secret)
  

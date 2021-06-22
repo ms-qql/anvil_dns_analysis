@@ -84,7 +84,7 @@ components:
         role: null
         align: full
         tooltip: ''
-        placeholder: BTC
+        placeholder: Select..
         border: ''
         enabled: true
         foreground: ''
@@ -109,7 +109,7 @@ components:
         role: null
         align: full
         tooltip: ''
-        placeholder: ETH
+        placeholder: Select..
         border: ''
         enabled: true
         foreground: ''
@@ -132,7 +132,7 @@ components:
         role: null
         align: full
         tooltip: ''
-        placeholder: MATIC
+        placeholder: Select..
         border: ''
         enabled: true
         foreground: ''
@@ -289,7 +289,3 @@ components:
     icon: ''}
   name: label_1
   layout_properties: {slot: title}
-- type: Timer
-  properties: {interval: 3600}
-  name: funding_query_timer
-  event_bindings: {tick: funding_query_timer_tick}
