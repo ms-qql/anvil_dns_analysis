@@ -268,10 +268,10 @@ def update_funding_table():
     df_fund_latest.columns = fund_new_header #set the header row as the df header
     df_fund_latest['time']=df_fund_latest.iloc[1][1]
     df_fund_latest = df_fund_latest.iloc[0] #take the data less the header row    dict_fund_latest=df_fund_latest.to_dict() # converting to dict
+    dict_fund_latest = df_fund_latest.to_dict()
     print('Latest funding rates - row:')
     print(dict_fund_latest)  
-    app_tables.funding.add_row(**dict_fund_latest) # Add row to funding data table
-    
+    app_tables.funding.add_row(**dict_fund_latest) # Add row to funding data table    
     return
 
 @anvil.server.callable
