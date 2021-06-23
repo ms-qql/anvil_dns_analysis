@@ -404,10 +404,22 @@ def update_imbalance_chart(selected_values):
     print('Loop: ',i)
     #print('Perp, 0625, 0924')
     #print(y_perp[i],y_future1[i],y_future2[i])
-    y_spread.append(100 * (y_perp[i] - y_future[i]) / y_perp[i])
-    y_imbalance1.append(( 0 - y_spread[i]) / (24 * y_fund1[i]))
-    y_imbalance2.append(( 0 - y_spread[i]) / (24 * y_fund2[i]))
-    y_imbalance3.append(( 0 - y_spread[i]) / (24 * y_fund3[i]))
+    try:
+      y_spread.append(100 * (y_perp[i] - y_future[i]) / y_perp[i])
+    except:
+      y_spread.append(0)
+    try:
+      y_imbalance1.append(( 0 - y_spread[i]) / (24 * y_fund1[i]))
+    except:
+      y_imbalance1.append(0)
+    try:
+      y_imbalance2.append(( 0 - y_spread[i]) / (24 * y_fund2[i]))
+    except:
+      y_imbalance2.append(0)
+    try:
+      y_imbalance3.append(( 0 - y_spread[i]) / (24 * y_fund3[i]))
+    except:
+      y_imbalance3.append(0)
   print('Y_Imbalance1: ', y_imbalance1)
   print('Y_Imbalance2: ', y_imbalance2)
   print('Y_Imbalance3: ', y_imbalance3)
