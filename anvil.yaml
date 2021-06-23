@@ -11,6 +11,12 @@ scheduled_tasks:
     every: hour
     at: {minute: 4}
   job_id: VLQSYSYF
+- task_name: update_price_future_table
+  time_spec:
+    n: 1
+    every: hour
+    at: {minute: 5}
+  job_id: FDSRAIZC
 dependencies: []
 services:
 - source: /runtime/services/tables.yml
@@ -115,10 +121,6 @@ db_schema:
       name: BSV
       type: number
       admin_ui: {order: 18, width: 200}
-    7u7SwqveGf0=:
-      name: USDT
-      type: number
-      admin_ui: {order: 33, width: 200}
     8wtaQkgQq50=:
       name: COMP
       type: number
@@ -254,7 +256,7 @@ db_schema:
       type: number
       admin_ui: {order: 0, width: 200}
     TvtnZszlx1o=:
-      name: startTime
+      name: time
       type: string
       admin_ui: {order: 2, width: 200}
     9eyKRXGoFhY=:
@@ -325,10 +327,6 @@ db_schema:
       name: DOT
       type: number
       admin_ui: {order: 1, width: 200}
-    iHeF5yo8R3Q=:
-      name: USDT
-      type: number
-      admin_ui: {order: 32, width: 200}
     BbbdwqXFg48=:
       name: FIL
       type: number
@@ -353,10 +351,6 @@ db_schema:
       name: XRP
       type: number
       admin_ui: {order: 17, width: 200}
-    AT80UInn2ME=:
-      name: 'Unnamed: 0'
-      type: number
-      admin_ui: {order: 26, width: 200}
   access: {python_name: price_0625, app_id: XMRUQCPLTDBOTEB6, server: full, client: none,
     table_mapping_name: null, table_mapping_id: null, table_id: 136240}
 - name: funding
@@ -577,10 +571,6 @@ db_schema:
       name: SUSHI
       type: number
       admin_ui: {order: 29, width: 200}
-    +_W22BTBAlg=:
-      name: USDT
-      type: number
-      admin_ui: {order: 30, width: 200}
     7ZPookoPFeI=:
       name: AAVE
       type: number
@@ -593,10 +583,6 @@ db_schema:
       name: SXP
       type: number
       admin_ui: {order: 12, width: 200}
-    yvByYR6ww74=:
-      name: 'Unnamed: 0'
-      type: number
-      admin_ui: {order: 24, width: 200}
     TWkn+csjQ38=:
       name: UNI
       type: number
@@ -666,7 +652,7 @@ db_schema:
       type: number
       admin_ui: {order: 5, width: 200}
     UcwYgFgZCeE=:
-      name: startTime
+      name: time
       type: string
       admin_ui: {order: 2, width: 200}
   access: {python_name: price_0924, app_id: XMRUQCPLTDBOTEB6, server: full, client: full,

@@ -29,6 +29,32 @@ url_API = 'https://ftx.com/api'
 
 # -------------------- Own functions -----------------------------------
 
+def query_prices(col_name, future_instrument):
+  global ftx_api_key
+  global ftx_api_secret
+    
+  client = _ftx.FtxClient(api_key=ftx_api_key, api_secret=ftx_api_secret)
+    
+  # Init pricing dict dict
+  time_now = datetime.datetime.now()
+  time_now_str = time_now.strftime("%d-%m-%YT%H:%M:%S.%f")
+  dict_price_latest = {'time': time_now_str}
+  
+  # Retrieve prices
+  for i in range(len(col_name)):
+    asset = col_name[i]#['name']
+    coin = asset + '-' + future_instrument
+    print('Coin name: ', coin)
+    try:
+      price = client.get_market(coin)
+      # Extracting specific keys from dictionary
+      price_temp = dict((k, price[k]) for k in ['last'] if k in price)
+      price_temp[asset] = price_temp.pop('last') # Change key to asset name
+      print('Price update :', price_temp[asset])
+      dict_price_latest.update(price_temp) # Add to pricing dict
+    except:
+      pass
+  return dict_price_latest
 
 # -------------------- Overview Table -----------------------------------
 @anvil.server.callable
@@ -121,7 +147,7 @@ def update_order_table(coin1, coin2, coin3, subaccount):
 
 # Update Price Chart
 @anvil.server.callable
-def update_price_chart(selected_values):
+def update_price_chart_old(selected_values):
     global ftx_api_key
     global ftx_api_secret
 
@@ -182,6 +208,43 @@ def update_price_chart(selected_values):
     data.append(trace) 
     return data
 
+@anvil.server.callable
+def update_price_chart(selected_values):
+  # Get the data from our server function, and store it as 'db_funding'
+  db_perp = app_tables.price_perp.search()
+  db_0625 = app_tables.price_0625.search()
+  db_0924 = app_tables.price_0924.search()
+  #db_1231 = app_tables.price_1231.search()
+
+  asset = selected_values[0] # list of assets
+  instrument = selected_values[1] # list of unstruments
+  
+  coin = asset[0]
+  coin1 = asset[0] + '-' + instrument[0]
+  coin2 = asset[0] + '-' + instrument[1]
+  coin3 = asset[0] + '-' + instrument[2]
+    
+  data = []
+  trace = go.Scatter(
+    x = [x['time'] for x in db_perp],
+    y = [x[coin] for x in db_perp],
+    mode = 'lines',
+    name = coin1)
+  data.append(trace)
+  trace = go.Scatter(
+    x = [x['time'] for x in db_0625],
+    y = [x[coin] for x in db_0625],
+    mode = 'lines',
+    name = coin2)
+  data.append(trace)
+  trace = go.Scatter(
+    x = [x['time'] for x in db_0924],
+    y = [x[coin] for x in db_0924],
+    mode = 'lines',
+    name = coin3)
+  data.append(trace)
+  return data
+  
 # ---------------------------------------------------------------------------------
 # Update Funding Chart
 
@@ -268,9 +331,10 @@ def update_funding_table():
     dict_fund_latest = df_fund_latest.to_dict()
     print('Latest funding rates - row:')
     print(dict_fund_latest)  
-    app_tables.funding.add_row(**dict_fund_latest) # Add row to funding data table    
+    #app_tables.funding.add_row(**dict_fund_latest) # Add row to funding data table    
     return
 
+# ---------------------------------------------------------------------------------------------------
 @anvil.server.callable
 @anvil.server.background_task
 def update_price_perp_table():
@@ -278,44 +342,117 @@ def update_price_perp_table():
     global ftx_api_secret
  
     client = _ftx.FtxClient(api_key=ftx_api_key, api_secret=ftx_api_secret)
-    # current date and time
-    time_now = datetime.datetime.now()
-    time_now_str = time_now.strftime("%d-%m-%YT%H:%M:%S.%f")
-    dict_price_latest = {'time': time_now_str}
     
-    # Read current funding table
-    price_old = app_tables.price_perp.search()
+    # Automatic list creation based on data table
+    #future_instruments = [r['name'] for r in app_tables.instruments.search()]
+    #future_instruments.remove('USD') # Remove USD item, to keep only futures
+    #future_instruments.remove('1231') # Remove item, as no valid contracts yet
+    future_instruments = ['PERP']
+    print(future_instruments)
     
-    # extract column names and store as list
-    price_columns = app_tables.price_perp.list_columns()
-    print(price_columns[0]['name'])
+    for future_instrument in future_instruments:
+      print(future_instrument)
+      # Read current price table & extract column names and store as list
+      if future_instrument == 'PERP':
+        price_old = app_tables.price_perp.search()
+        price_columns = app_tables.price_perp.list_columns()
+      elif future_instrument == '0625':
+        price_old = app_tables.price_0625.search() 
+        price_columns = app_tables.price_0625.list_columns()
+      elif future_instrument == '0924':
+        price_old = app_tables.price_0924.search()  
+        price_columns = app_tables.price_0924.list_columns()
+      elif future_instrument == '1231':
+        price_old = app_tables.price_1231.search()  
+        price_columns = app_tables.price_1231.list_columns()
+      else:
+        print('no valid data table for: ', future_instrument)
+
+    #print(price_columns[0]['name'])
     col_name = []
     for i in range(len(price_columns)):
       col_name_add = price_columns[i]['name']
       col_name.append(col_name_add)
     col_name.remove('time') # Remove time column, as it will be added with new request
-    print('Column names:')
-    print(col_name)
+    #print('Column names:')
+    #print(col_name)
     
-    # Retrieve prices
-    for i in range(len(col_name)):
-      asset = col_name[i]#['name']
-      coin = asset + '-' + 'PERP'
-      print('Coin name: ', coin)
-      try:
-          price = client.get_market(coin)
-          # Extracting specific keys from dictionary
-          price_temp = dict((k, price[k]) for k in ['last'] if k in price)
-          price_temp[asset] = price_temp.pop('last') # Change key to asset name
-          print('Price update :', price_temp[asset])
-          dict_price_latest.update(price_temp) # Add to pricing dict
-      except:
-          pass
+    for future_instrument in future_instruments:
+      # Query new prices and store in relevant data table
+      dict_price_latest = query_prices(col_name, future_instrument)
+      if future_instrument == 'PERP':
+        app_tables.price_perp.add_row(**dict_price_latest) # Add row to pricing data table
+      elif future_instrument == '0625':
+        app_tables.price_0625.add_row(**dict_price_latest) # Add row to pricing data table
+      elif future_instrument == '0924':
+        app_tables.price_0924.add_row(**dict_price_latest) # Add row to pricing data table
+      elif future_instrument == '1231':
+        app_tables.price_1231.add_row(**dict_price_latest) # Add row to pricing data table
+      else:
+        print('no valid data table for: ', future_instrument)    
     print(dict_price_latest)
-    app_tables.price_perp.add_row(**dict_price_latest) # Add row to pricing data table
-
     return
 
+
+@anvil.server.callable
+@anvil.server.background_task
+def update_price_future_table():
+    global ftx_api_key
+    global ftx_api_secret
+ 
+    client = _ftx.FtxClient(api_key=ftx_api_key, api_secret=ftx_api_secret)
+    
+    # Automatic list creation based on data table
+    #future_instruments = [r['name'] for r in app_tables.instruments.search()]
+    #future_instruments.remove('USD') # Remove USD item, to keep only futures
+    #future_instruments.remove('1231') # Remove item, as no valid contracts yet
+    future_instruments = ['0924','0625']
+    print(future_instruments)
+    
+    for future_instrument in future_instruments:
+      print(future_instrument)
+      # Read current price table & extract column names and store as list
+      if future_instrument == 'PERP':
+        price_old = app_tables.price_perp.search()
+        price_columns = app_tables.price_perp.list_columns()
+      elif future_instrument == '0625':
+        price_old = app_tables.price_0625.search() 
+        price_columns = app_tables.price_0625.list_columns()
+      elif future_instrument == '0924':
+        price_old = app_tables.price_0924.search()  
+        price_columns = app_tables.price_0924.list_columns()
+      elif future_instrument == '1231':
+        price_old = app_tables.price_1231.search()  
+        price_columns = app_tables.price_1231.list_columns()
+      else:
+        print('no valid data table for: ', future_instrument)
+
+    #print(price_columns[0]['name'])
+    col_name = []
+    for i in range(len(price_columns)):
+      col_name_add = price_columns[i]['name']
+      col_name.append(col_name_add)
+    col_name.remove('time') # Remove time column, as it will be added with new request
+    #print('Column names:')
+    #print(col_name)
+    
+    for future_instrument in future_instruments:
+      # Query new prices and store in relevant data table
+      dict_price_latest = query_prices(col_name, future_instrument)
+      if future_instrument == 'PERP':
+        app_tables.price_perp.add_row(**dict_price_latest) # Add row to pricing data table
+      elif future_instrument == '0625':
+        app_tables.price_0625.add_row(**dict_price_latest) # Add row to pricing data table
+      elif future_instrument == '0924':
+        app_tables.price_0924.add_row(**dict_price_latest) # Add row to pricing data table
+      elif future_instrument == '1231':
+        app_tables.price_1231.add_row(**dict_price_latest) # Add row to pricing data table
+      else:
+        print('no valid data table for: ', future_instrument)    
+    print(dict_price_latest)
+    return
+
+  
 # ---------------------------------------------------------------------------------------------
 # Automatically load data table by csv file
 # REPLACE 'my_table_name' by real table name; click option to automatically add missing columns
@@ -332,6 +469,7 @@ def store_data(file):
       # We use Python's **kwargs syntax to pass the whole dict as
       # keyword arguments
       
+      #Select tables to be loaded
       #app_tables.funding.add_row(**d) 
       #app_tables.price_perp.add_row(**d) 
       app_tables.price_0924.add_row(**d) 
