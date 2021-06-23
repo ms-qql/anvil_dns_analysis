@@ -50,7 +50,7 @@ components:
     - type: Plot
       properties: {spacing_above: small, spacing_below: small, height: 289, visible: true,
         tooltip: '', interactive: true}
-      name: imbalance_plot
+      name: spread_plot
       layout_properties: {grid_position: 'QUNUSQ,RKDCFD', full_width_row: true}
     - type: ColumnPanel
       properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
@@ -65,7 +65,7 @@ components:
       - type: Plot
         properties: {spacing_above: small, spacing_below: small, height: 285, visible: true,
           tooltip: '', interactive: true}
-        name: spread_plot
+        name: imbalance_plot
         layout_properties: {grid_position: 'QUNUSQ,RKDCFD', full_width_row: true}
   - type: ColumnPanel
     properties: {role: card, col_widths: '{}'}

@@ -37,6 +37,14 @@ class Homepage(HomepageTemplate):
     plot_data = anvil.server.call('update_funding_chart',selected_values)
     self.funding_plot.data = plot_data #get data from server
     self.funding_plot.layout = {'title': 'Funding (%)','xaxis': {'title': 'date'}} # specify layout
+    # Update Spread Graph
+    plot_data = anvil.server.call('update_spread_chart',selected_values)
+    self.spread_plot.data = plot_data #get data from server
+    self.spread_plot.layout = {'title': 'Spread (%)','xaxis': {'title': 'date'}} # specify layout
+    # Update Imbalance Graph
+    plot_data = anvil.server.call('update_imbalance_chart',selected_values)
+    self.imbalance_plot.data = plot_data #get data from server
+    self.imbalance_plot.layout = {'title': 'Imbalance (%)','xaxis': {'title': 'date'}} # specify layout
     
   # -------------- Own functions ----------------------------------  
   

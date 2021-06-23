@@ -56,195 +56,8 @@ def query_prices(col_name, future_instrument):
       pass
   return dict_price_latest
 
-# -------------------- Overview Table -----------------------------------
-@anvil.server.callable
-def read_overview_table():
-  return app_tables.overview_table.search()
-
-@anvil.server.callable
-def update_overview_table(coin1, coin2, coin3, subaccount):
-  global ftx_api_key
-  global ftx_api_secret
-  if subaccount == 'Main_Account':
-    subname = None
-  else:
-    subname = subaccount
-  client = _ftx.FtxClient(api_key=ftx_api_key, api_secret=ftx_api_secret, subaccount_name=subname)
-  
-  # delete all existing entries in table
-  rows = app_tables.overview_table.search()
-  for row in rows:
-    row.delete()
-    
-  coin_list=[coin1,coin2,coin3]
-  for coin in coin_list:
-    # Add coin1 values
-    price_coin = client.get_future(coin)['last']
-    ask_coin = client.get_future(coin)['ask']
-    bid_coin = client.get_future(coin)['bid']
-    
-    spread_coin = round((ask_coin - bid_coin),4)
-    df_fund = pd.DataFrame(client.get_funding_rates())
-    filt_fund = (df_fund['future'] == coin) # filter out current asset
-    df_fund = df_fund.loc[filt_fund]
-    # Set funding rate to 0.0 in case no PERP contract
-    if 'PERP' in coin:
-      funding_rate = round((df_fund['rate'].iloc[0] * 100),4) # extract funding rate and round
-    else:
-      funding_rate = 0.0
-    df_pos_coin = client.get_position(coin)
-    if df_pos_coin == None:
-      no_coin = 0.0
-    else:
-      no_coin = df_pos_coin['netSize']
-    total_coin = round((no_coin * price_coin),4)
-    app_tables.overview_table.add_row(coin=coin, price_usd=price_coin,best_bid=bid_coin,best_ask=ask_coin,coin_spread=spread_coin,
-                                      funding_rate=funding_rate,nb_coins=no_coin,total_value_usd=total_coin)
-    #print(price_coin, ask_coin, bid_coin)
-    #print(funding_rate, no_coin, total_coin) 
-  return
-
-# -------------------- Order Table -----------------------------------
-@anvil.server.callable
-def read_order_table():
-  return app_tables.order_table.search()
-
-@anvil.server.callable
-def update_order_table(coin1, coin2, coin3, subaccount):
-  global ftx_api_key
-  global ftx_api_secret
-  if subaccount == 'Main_Account':
-    subname = None
-  else:
-    subname = subaccount
-  client = _ftx.FtxClient(api_key=ftx_api_key, api_secret=ftx_api_secret, subaccount_name=subname)
-  
-  # delete all existing entries in table
-  rows = app_tables.order_table.search()
-  for row in rows:
-    row.delete()
-  
-  # Check for redundancies in coin1, 2 and 3
-  # Do not repeat open orders if redundant
-  coin_list=[coin1,coin2,coin3]
-  if coin3 == coin2:
-    if coin2 == coin1:
-      coin_list=[coin1]
-    elif coin3 == coin1:
-      coin_list=[coin1,coin2]
-  elif coin3 == coin1:
-    coin_list=[coin1,coin2]
-
-  for coin in coin_list:
-    # Read open orders
-    open_orders = client.get_open_orders(coin)
-    df_open_orders = pd.DataFrame(open_orders)
-    for i in range(len(df_open_orders)): # Add each open order to data table
-        app_tables.order_table.add_row(coin=coin, id=df_open_orders.iloc[i]['id'], limit_price_usd=df_open_orders.iloc[i]['price'],side=df_open_orders.iloc[i]['side'], 
-                                       remaining_size=df_open_orders.iloc[i]['remainingSize'], type=df_open_orders.iloc[i]['type'])
-  return
 
 
-# Update Price Chart
-@anvil.server.callable
-def update_price_chart_old(selected_values):
-    global ftx_api_key
-    global ftx_api_secret
-
-    asset = selected_values[0] # list of assets
-    instrument = selected_values[1] # list of unstruments
-    
-    client = _ftx.FtxClient(api_key=ftx_api_key, api_secret=ftx_api_secret)
-    interval = 3600 # '1h'
-    limit = 1000 # max. 1000 values
-    time_start = datetime.date(2021,6,1)
-    unix_start = time.mktime(time_start.timetuple())
-    time_end = datetime.datetime.now()
-    unix_end = time.mktime(time_end.timetuple())
-    
-    coin1 = asset[0] + '-' + instrument[0]
-    coin2 = asset[0] + '-' + instrument[1]
-    coin3 = asset[0] + '-' + instrument[2]
-        
-    try:
-        hist_coin1 = client.get_historical_data(coin1,interval,limit,unix_start,unix_end)
-    except:
-        hist_coin1 = []
-    df_hist_coin1 = pd.DataFrame(hist_coin1)
-
-    try:
-        hist_coin2 = client.get_historical_data(coin2,interval,limit,unix_start,unix_end)
-    except:
-        hist_coin2 = []
-    df_hist_coin2 = pd.DataFrame(hist_coin2)
-
-    try:
-        hist_coin3 = client.get_historical_data(coin2,interval,limit,unix_start,unix_end)
-    except:
-        hist_coin3 = []
-    df_hist_coin3 = pd.DataFrame(hist_coin3)
-    
-    # Only provide data in plotly format; layout handled on client-side
-    data = []
-    trace = go.Scatter(
-            x = df_hist_coin1['startTime'],
-            y = df_hist_coin1['close'],
-            mode = 'lines',
-            name = coin1)
-    data.append(trace)
-    trace = go.Scatter(
-            x = df_hist_coin2['startTime'],
-            y = df_hist_coin2['close'],
-            mode = 'lines',
-            line = dict(dash='dot'),
-            name = coin2)
-    data.append(trace)   
-    trace = go.Scatter(
-            x = df_hist_coin3['startTime'],
-            y = df_hist_coin3['close'],
-            mode = 'lines',
-            line = dict(dash='dot'),
-            name = coin3)
-    data.append(trace) 
-    return data
-
-@anvil.server.callable
-def update_price_chart(selected_values):
-  # Get the data from our server function, and store it as 'db_funding'
-  db_perp = app_tables.price_perp.search()
-  db_0625 = app_tables.price_0625.search()
-  db_0924 = app_tables.price_0924.search()
-  #db_1231 = app_tables.price_1231.search()
-
-  asset = selected_values[0] # list of assets
-  instrument = selected_values[1] # list of unstruments
-  
-  coin = asset[0]
-  coin1 = asset[0] + '-' + instrument[0]
-  coin2 = asset[0] + '-' + instrument[1]
-  coin3 = asset[0] + '-' + instrument[2]
-    
-  data = []
-  trace = go.Scatter(
-    x = [x['time'] for x in db_perp],
-    y = [x[coin] for x in db_perp],
-    mode = 'lines',
-    name = coin1)
-  data.append(trace)
-  trace = go.Scatter(
-    x = [x['time'] for x in db_perp],
-    y = [x[coin] for x in db_0625],
-    mode = 'lines',
-    name = coin2)
-  data.append(trace)
-  trace = go.Scatter(
-    x = [x['time'] for x in db_perp],
-    y = [x[coin] for x in db_0924],
-    mode = 'lines',
-    name = coin3)
-  data.append(trace)
-  return data
-  
 # ---------------------------------------------------------------------------------
 # Update Funding Chart
 
@@ -335,6 +148,47 @@ def update_funding_table():
     return
 
 # ---------------------------------------------------------------------------------------------------
+# Pricing Table & Chart
+
+@anvil.server.callable
+def update_price_chart(selected_values):
+  # Get the data from our server function, and store it as 'db_funding'
+  db_perp = app_tables.price_perp.search()
+  db_0625 = app_tables.price_0625.search()
+  db_0924 = app_tables.price_0924.search()
+  #db_1231 = app_tables.price_1231.search()
+
+  asset = selected_values[0] # list of assets
+  instrument = selected_values[1] # list of unstruments
+  
+  coin = asset[0]
+  coin1 = asset[0] + '-' + instrument[0]
+  coin2 = asset[0] + '-' + instrument[1]
+  coin3 = asset[0] + '-' + instrument[2]
+    
+  data = []
+  y_perp = [x[coin] for x in db_perp]
+  trace = go.Scatter(
+    x = [x['time'] for x in db_perp],
+    y = y_perp,
+    mode = 'lines',
+    name = coin1)
+  data.append(trace)
+  trace = go.Scatter(
+    x = [x['time'] for x in db_perp],
+    y = [x[coin] for x in db_0625],
+    mode = 'lines',
+    name = coin2)
+  data.append(trace)
+  trace = go.Scatter(
+    x = [x['time'] for x in db_perp],
+    y = [x[coin] for x in db_0924],
+    mode = 'lines',
+    name = coin3)
+  data.append(trace)
+  return data
+  
+
 @anvil.server.callable
 @anvil.server.background_task
 def update_price_perp_table():
@@ -452,6 +306,118 @@ def update_price_future_table():
     print(dict_price_latest)
     return
 
+# ---------------------------------------------------------------------------------------------------
+# Spread & Chart
+
+@anvil.server.callable
+def update_spread_chart(selected_values):
+  # Get the data from our server function, and store it as 'db_funding'
+  db_perp = app_tables.price_perp.search()
+  db_0625 = app_tables.price_0625.search()
+  db_0924 = app_tables.price_0924.search()
+  #db_1231 = app_tables.price_1231.search()
+
+  asset = selected_values[0] # list of assets
+  instrument = selected_values[1] # list of unstruments
+  
+  coin = asset[0]
+  coin1 = asset[0] + '-' + instrument[0]
+  coin2 = asset[0] + '-' + instrument[1]
+  coin3 = asset[0] + '-' + instrument[2]
+    
+  data = []
+  # calculate spread
+  y_perp = [x[coin] for x in db_perp]
+  y_future1 = [x[coin] for x in db_0625]
+  y_future2 = [x[coin] for x in db_0924]
+  y_spread1 = []
+  y_spread2 = []
+  print('Length perp: ', len(y_perp))
+  print('Length Fut1: ', len(y_future1))
+  print('Length Fut2: ', len(y_future2))
+  for i in range(len(y_perp)):
+    print('Loop: ',i)
+    print('Perp, 0625, 0924')
+    print(y_perp[i],y_future1[i],y_future2[i])
+    y_spread1.append(100 * (y_perp[i] - y_future1[i]) / y_perp[i])
+    y_spread2.append(100 * (y_perp[i] - y_future2[i]) / y_perp[i])
+  #print('Y_Spread1: ', y_spread1)
+  #print('Y_Spread2: ', y_spread2)
+  
+  trace = go.Scatter(
+    x = [x['time'] for x in db_perp],
+    y = y_spread1,
+    mode = 'lines',
+    name = coin + ': Perp-0625')
+  data.append(trace)
+  trace = go.Scatter(
+    x = [x['time'] for x in db_perp],
+    y = y_spread2,
+    mode = 'lines',
+    name = coin + ': Perp-0924')
+  data.append(trace)
+  return data
+  
+
+@anvil.server.callable
+def update_imbalance_chart(selected_values):
+  # Get the data from our server function, and store it as 'db_funding'
+  db_perp = app_tables.price_perp.search()
+  db_0625 = app_tables.price_0625.search()
+  db_0924 = app_tables.price_0924.search()
+  #db_1231 = app_tables.price_1231.search()
+
+  db_funding = read_funding_table()
+  instrument = selected_values[1] # list of unstruments
+  asset = selected_values[0] # list of assets
+
+  # Funding
+  coin1 = asset[0]
+  coin2 = asset[1]
+  coin3 = asset[2]
+   
+  coin = asset[0]
+  #coin1 = asset[0] + '-' + instrument[0]
+  #coin2 = asset[0] + '-' + instrument[1]
+  #coin3 = asset[0] + '-' + instrument[2]
+    
+  data = []
+  # calculate spread
+  y_fund1 = [x[coin1] for x in db_funding]
+  y_fund2 = [x[coin2] for x in db_funding]
+  y_fund3 = [x[coin3] for x in db_funding]
+  y_perp = [x[coin1] for x in db_perp]
+  y_future = [x[coin1] for x in db_0924]
+  
+  y_spread = []
+  y_imbalance1 = []
+  y_imbalance2 = []
+  y_imbalance3 = []
+  print('Length Fund: ', len(y_fund1))
+  print('Length Fut: ', len(y_future))
+  for i in range(len(y_future)):
+    print('Loop: ',i)
+    #print('Perp, 0625, 0924')
+    #print(y_perp[i],y_future1[i],y_future2[i])
+    y_spread.append(100 * (y_perp[i] - y_future[i]) / y_perp[i])
+    y_imbalance1.append(( 0 - y_spread[i]) / (24 * y_fund1[i]))
+    y_imbalance2.append(( 0 - y_spread[i]) / (24 * y_fund2[i]))
+  print('Y_Imbalance1: ', y_imbalance1)
+  print('Y_Imbalance2: ', y_imbalance2)
+  
+  trace = go.Scatter(
+    x = [x['time'] for x in db_perp],
+    y = y_imbalance1,
+    mode = 'lines',
+    name = coin1 + ': Imbalance')
+  data.append(trace)
+  trace = go.Scatter(
+    x = [x['time'] for x in db_perp],
+    y = y_imbalance2,
+    mode = 'lines',
+    name = coin2 + ': Imbalance')
+  data.append(trace)
+  return data
   
 # ---------------------------------------------------------------------------------------------
 # Automatically load data table by csv file
