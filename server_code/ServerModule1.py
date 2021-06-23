@@ -232,13 +232,13 @@ def update_price_chart(selected_values):
     name = coin1)
   data.append(trace)
   trace = go.Scatter(
-    x = [x['time'] for x in db_0625],
+    x = [x['time'] for x in db_perp],
     y = [x[coin] for x in db_0625],
     mode = 'lines',
     name = coin2)
   data.append(trace)
   trace = go.Scatter(
-    x = [x['time'] for x in db_0924],
+    x = [x['time'] for x in db_perp],
     y = [x[coin] for x in db_0924],
     mode = 'lines',
     name = coin3)
