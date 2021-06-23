@@ -32,13 +32,7 @@ db_schema:
 - name: spread_short
   id: 136592
   python_name: spread_short
-  columns:
-    5b91bT9PeIs=:
-      name: Column0
-      type: liveObject
-      backend: anvil.tables.Row
-      admin_ui: {order: 0, width: 200}
-      table_id: 135596
+  columns: {}
   access: {python_name: spread_short, app_id: XMRUQCPLTDBOTEB6, server: full, client: none,
     table_mapping_name: null, table_mapping_id: null, table_id: 136592}
 - name: assets
