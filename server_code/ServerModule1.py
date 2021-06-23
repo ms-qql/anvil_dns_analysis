@@ -144,7 +144,7 @@ def update_funding_table():
     dict_fund_latest = df_fund_latest.to_dict()
     print('Latest funding rates - row:')
     print(dict_fund_latest)  
-    #app_tables.funding.add_row(**dict_fund_latest) # Add row to funding data table    
+    app_tables.funding.add_row(**dict_fund_latest) # Add row to funding data table    
     return
 
 # ---------------------------------------------------------------------------------------------------
@@ -157,6 +157,7 @@ def update_price_chart(selected_values):
   db_0625 = app_tables.price_0625.search()
   db_0924 = app_tables.price_0924.search()
   #db_1231 = app_tables.price_1231.search()
+  db_funding = read_funding_table()
 
   asset = selected_values[0] # list of assets
   instrument = selected_values[1] # list of unstruments
@@ -167,21 +168,22 @@ def update_price_chart(selected_values):
   coin3 = asset[0] + '-' + instrument[2]
     
   data = []
+  x_axis = [x['time'] for x in db_funding]
   y_perp = [x[coin] for x in db_perp]
   trace = go.Scatter(
-    x = [x['time'] for x in db_perp],
+    x = x_axis,
     y = y_perp,
     mode = 'lines',
     name = coin1)
   data.append(trace)
   trace = go.Scatter(
-    x = [x['time'] for x in db_perp],
+    x = x_axis,
     y = [x[coin] for x in db_0625],
     mode = 'lines',
     name = coin2)
   data.append(trace)
   trace = go.Scatter(
-    x = [x['time'] for x in db_perp],
+    x = x_axis,
     y = [x[coin] for x in db_0924],
     mode = 'lines',
     name = coin3)
@@ -307,7 +309,7 @@ def update_price_future_table():
     return
 
 # ---------------------------------------------------------------------------------------------------
-# Spread & Chart
+# Spread & Imbalance
 
 @anvil.server.callable
 def update_spread_chart(selected_values):
@@ -316,6 +318,7 @@ def update_spread_chart(selected_values):
   db_0625 = app_tables.price_0625.search()
   db_0924 = app_tables.price_0924.search()
   #db_1231 = app_tables.price_1231.search()
+  db_funding = read_funding_table()
 
   asset = selected_values[0] # list of assets
   instrument = selected_values[1] # list of unstruments
@@ -327,6 +330,7 @@ def update_spread_chart(selected_values):
     
   data = []
   # calculate spread
+  x_axis = [x['time'] for x in db_funding]
   y_perp = [x[coin] for x in db_perp]
   y_future1 = [x[coin] for x in db_0625]
   y_future2 = [x[coin] for x in db_0924]
@@ -345,13 +349,13 @@ def update_spread_chart(selected_values):
   #print('Y_Spread2: ', y_spread2)
   
   trace = go.Scatter(
-    x = [x['time'] for x in db_perp],
+    x = x_axis,
     y = y_spread1,
     mode = 'lines',
     name = coin + ': Perp-0625')
   data.append(trace)
   trace = go.Scatter(
-    x = [x['time'] for x in db_perp],
+    x = x_axis,
     y = y_spread2,
     mode = 'lines',
     name = coin + ': Perp-0924')
@@ -376,13 +380,14 @@ def update_imbalance_chart(selected_values):
   coin2 = asset[1]
   coin3 = asset[2]
    
-  coin = asset[0]
+  #coin = asset[0]
   #coin1 = asset[0] + '-' + instrument[0]
   #coin2 = asset[0] + '-' + instrument[1]
   #coin3 = asset[0] + '-' + instrument[2]
     
   data = []
   # calculate spread
+  x_axis = [x['time'] for x in db_funding]
   y_fund1 = [x[coin1] for x in db_funding]
   y_fund2 = [x[coin2] for x in db_funding]
   y_fund3 = [x[coin3] for x in db_funding]
@@ -402,20 +407,28 @@ def update_imbalance_chart(selected_values):
     y_spread.append(100 * (y_perp[i] - y_future[i]) / y_perp[i])
     y_imbalance1.append(( 0 - y_spread[i]) / (24 * y_fund1[i]))
     y_imbalance2.append(( 0 - y_spread[i]) / (24 * y_fund2[i]))
+    y_imbalance3.append(( 0 - y_spread[i]) / (24 * y_fund3[i]))
   print('Y_Imbalance1: ', y_imbalance1)
   print('Y_Imbalance2: ', y_imbalance2)
+  print('Y_Imbalance3: ', y_imbalance3)
   
   trace = go.Scatter(
-    x = [x['time'] for x in db_perp],
+    x = x_axis,
     y = y_imbalance1,
     mode = 'lines',
     name = coin1 + ': Imbalance')
   data.append(trace)
   trace = go.Scatter(
-    x = [x['time'] for x in db_perp],
+    x = x_axis,
     y = y_imbalance2,
     mode = 'lines',
     name = coin2 + ': Imbalance')
+  data.append(trace)
+  trace = go.Scatter(
+    x = x_axis,
+    y = y_imbalance3,
+    mode = 'lines',
+    name = coin3 + ': Imbalance')
   data.append(trace)
   return data
   
