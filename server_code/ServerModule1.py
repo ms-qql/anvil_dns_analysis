@@ -472,7 +472,8 @@ def store_data(file):
       #Select tables to be loaded
       #app_tables.funding.add_row(**d) 
       #app_tables.price_perp.add_row(**d) 
-      app_tables.price_0924.add_row(**d) 
+      #app_tables.price_0924.add_row(**d) 
+      app_tables.spread_long.add_row(**d) 
       
       
       
