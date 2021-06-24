@@ -29,148 +29,120 @@ runtime_options: {version: 2, client_version: '3', server_version: python3-full}
 metadata: {}
 startup_form: Homepage
 db_schema:
-- name: spread_long
-  id: 136600
-  python_name: spread_long
+- name: price_spot
+  id: 136845
+  python_name: price_spot
   columns:
-    OS3NG1Irm+M=:
-      name: LINK
-      type: number
-      admin_ui: {order: 20, width: 200}
-    0USwjYCaZhM=:
-      name: DRGN
-      type: number
-      admin_ui: {order: 16, width: 200}
-    _pJQgNrQecw=:
-      name: BNB
-      type: number
-      admin_ui: {order: 12, width: 200}
-    lW0R9ymwGVI=:
-      name: COMP
-      type: number
-      admin_ui: {order: 3, width: 200}
-    fVE3x4MAaWw=:
-      name: FIL
-      type: number
-      admin_ui: {order: 27, width: 200}
-    AV86KFplclM=:
-      name: XRP
-      type: number
-      admin_ui: {order: 17, width: 200}
-    h7DHgTcXa5w=:
-      name: SUSHI
-      type: number
-      admin_ui: {order: 29, width: 200}
-    dkRX3RXuKjM=:
-      name: OMG
-      type: number
-      admin_ui: {order: 11, width: 200}
-    mK4CxKWVdP0=:
-      name: DOGE
-      type: number
-      admin_ui: {order: 23, width: 200}
-    _KL56vMAexo=:
-      name: 1INCH
-      type: number
-      admin_ui: {order: 21, width: 200}
-    G0Fep72NU9s=:
-      name: ADA
-      type: number
-      admin_ui: {order: 30, width: 200}
-    WMvYxRyYH+E=:
-      name: XTZ
-      type: number
-      admin_ui: {order: 24, width: 200}
-    9CrtZ+fauJI=:
-      name: EOS
-      type: number
-      admin_ui: {order: 26, width: 200}
-    S+GA_6Wbq58=:
-      name: BSV
-      type: number
-      admin_ui: {order: 18, width: 200}
-    DGZCg9NZOb4=:
-      name: UNI
-      type: number
-      admin_ui: {order: 33, width: 200}
-    qhCf+cpbC7Q=:
-      name: AAVE
-      type: number
-      admin_ui: {order: 19, width: 200}
-    H38OGWnpO90=:
-      name: TRX
-      type: number
-      admin_ui: {order: 4, width: 200}
-    tuLl_0+xySA=:
-      name: DOT
-      type: number
-      admin_ui: {order: 2, width: 200}
-    _i06xyAE+8A=:
-      name: XAUT
-      type: number
-      admin_ui: {order: 31, width: 200}
-    ER5BoOnyGWE=:
-      name: SOL
-      type: number
-      admin_ui: {order: 7, width: 200}
-    QWPvWKWqjSg=:
-      name: YFI
-      type: number
-      admin_ui: {order: 1, width: 200}
-    tzHipg+ndsI=:
-      name: ETH
-      type: number
-      admin_ui: {order: 9, width: 200}
-    ggjVJiYulwY=:
-      name: time
-      type: string
-      admin_ui: {order: 0.5, width: 200}
-    nOSmW4gZS04=:
-      name: BAL
-      type: number
-      admin_ui: {order: 15, width: 200}
-    +V9ajLyO5SA=:
-      name: ALGO
-      type: number
-      admin_ui: {order: 28, width: 200}
-    KBotx0kjvU4=:
-      name: ID
-      type: unresolved
-      admin_ui: {order: 0, width: 200}
-    gNSzaawNnt4=:
-      name: BCH
-      type: number
-      admin_ui: {order: 5, width: 200}
-    Mt_2QDYgeK4=:
-      name: THETA
-      type: number
-      admin_ui: {order: 22, width: 200}
-    sI0yt4ysx2s=:
+    XaeEbiRFxho=:
       name: SXP
       type: number
-      admin_ui: {order: 13, width: 200}
-    5IzhERB7StI=:
-      name: ATOM
+      admin_ui: {order: 12, width: 200}
+    rocr_Ps+njs=:
+      name: SOL
       type: number
-      admin_ui: {order: 32, width: 200}
-    CZx0+sgusCg=:
+      admin_ui: {order: 5, width: 200}
+    i4oMhZeOuL4=:
+      name: SUSHI
+      type: number
+      admin_ui: {order: 22, width: 200}
+    PfTHmihHgfI=:
+      name: 1INCH
+      type: number
+      admin_ui: {order: 17, width: 200}
+    iBG1F+odTEY=:
+      name: BCH
+      type: number
+      admin_ui: {order: 3, width: 200}
+    FYYRrCxEcIQ=:
+      name: TRYB
+      type: number
+      admin_ui: {order: 11, width: 200}
+    _cSDwWZ8XgM=:
       name: WAVES
       type: number
-      admin_ui: {order: 25, width: 200}
-    rp16GSkRLyw=:
-      name: AVAX
+      admin_ui: {order: 21, width: 200}
+    ElhEilxeKKI=:
+      name: XRP
       type: number
       admin_ui: {order: 14, width: 200}
-    Q9Gqht9B1WQ=:
+    SH8NHefXSbs=:
       name: BTC
       type: number
+      admin_ui: {order: 6, width: 200}
+    jJ9AOBgOhcU=:
+      name: BNB
+      type: number
+      admin_ui: {order: 10, width: 200}
+    _NGgu490Tyc=:
+      name: ETH
+      type: number
+      admin_ui: {order: 7, width: 200}
+    2Ojfm1hhrR8=:
+      name: YFI
+      type: number
+      admin_ui: {order: 0, width: 200}
+    1DAwh2Y7PCU=:
+      name: LINK
+      type: number
+      admin_ui: {order: 16, width: 200}
+    icWiidXvS0E=:
+      name: PAXG
+      type: number
+      admin_ui: {order: 18, width: 200}
+    GWmWbUBcuHQ=:
+      name: XAUT
+      type: number
+      admin_ui: {order: 26, width: 200}
+    DWgBx4rwtnQ=:
+      name: UNI
+      type: number
+      admin_ui: {order: 27, width: 200}
+    SXUg_uhJ61k=:
+      name: time
+      type: string
       admin_ui: {order: 8, width: 200}
-    eDsAh9V4eHo=:
+    GKfevtqE5sc=:
+      name: BAL
+      type: number
+      admin_ui: {order: 13, width: 200}
+    5sECvREyzCM=:
+      name: MATIC
+      type: number
+      admin_ui: {order: 23, width: 200}
+    iNuOMi6MScU=:
+      name: DOGE
+      type: number
+      admin_ui: {order: 19, width: 200}
+    ftdO7CrWXio=:
+      name: COMP
+      type: number
+      admin_ui: {order: 1, width: 200}
+    zIuTbtHjau4=:
+      name: CREAM
+      type: number
+      admin_ui: {order: 25, width: 200}
+    gjL+vZ3u4XI=:
+      name: AAVE
+      type: number
+      admin_ui: {order: 15, width: 200}
+    hqwtS65tZfI=:
+      name: OMG
+      type: number
+      admin_ui: {order: 9, width: 200}
+    ecQNpsKvmnE=:
+      name: USDT
+      type: number
+      admin_ui: {order: 24, width: 200}
+    ymgjOUTAd3g=:
+      name: TRX
+      type: number
+      admin_ui: {order: 2, width: 200}
+    lHDl8SKw8k4=:
       name: OKB
       type: number
-      admin_ui: {order: 6, width: 200}
-  access: {python_name: spread_long, app_id: XMRUQCPLTDBOTEB6, server: full, client: none,
-    table_mapping_name: null, table_mapping_id: null, table_id: 136600}
+      admin_ui: {order: 4, width: 200}
+  access: {python_name: price_spot, app_id: XMRUQCPLTDBOTEB6, server: full, client: none,
+    table_mapping_name: null, table_mapping_id: null, table_id: 136845}
 - name: assets
   id: 135596
   python_name: assets

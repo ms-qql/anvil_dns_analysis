@@ -2,7 +2,7 @@
 # v0.1: initial version 
 # ---------------------------------------------------------
 # Missing:
-#   spot-USD values, summary table
+#   spot-USD values, summary table, simplify future change
 ##############################################################
 
 
@@ -43,7 +43,10 @@ def query_prices(col_name, future_instrument):
   # Retrieve prices
   for i in range(len(col_name)):
     asset = col_name[i]#['name']
-    coin = asset + '-' + future_instrument
+    if future_instrument == 'USD':
+      coin = asset + '/USD'
+    else:
+      coin = asset + '-' + future_instrument
     print('Coin name: ', coin)
     try:
       price = client.get_market(coin)
@@ -512,7 +515,8 @@ def store_data(file):
       #app_tables.funding.add_row(**d) 
       #app_tables.price_perp.add_row(**d) 
       #app_tables.price_0924.add_row(**d) 
-      app_tables.spread_long.add_row(**d) 
+      app_tables.price_spot.add_row(**d) 
+      #app_tables.spread_long.add_row(**d) 
       
       
       
