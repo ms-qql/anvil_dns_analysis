@@ -41,6 +41,14 @@ db_schema:
       name: SOL
       type: number
       admin_ui: {order: 5, width: 200}
+    Onv41hQA9pM=:
+      name: DRGN
+      type: number
+      admin_ui: {order: 13.5, width: 200}
+    ChHK354516Y=:
+      name: BSV
+      type: number
+      admin_ui: {order: 14.75, width: 200}
     i4oMhZeOuL4=:
       name: SUSHI
       type: number
@@ -105,6 +113,18 @@ db_schema:
       name: BAL
       type: number
       admin_ui: {order: 13, width: 200}
+    +ibgfhN0_ns=:
+      name: ATOM
+      type: number
+      admin_ui: {order: 26.5, width: 200}
+    lWxeKNbsbcE=:
+      name: EOS
+      type: number
+      admin_ui: {order: 21.5, width: 200}
+    M6yI3IpvfyE=:
+      name: THETA
+      type: number
+      admin_ui: {order: 17.5, width: 200}
     5sECvREyzCM=:
       name: MATIC
       type: number
@@ -121,22 +141,38 @@ db_schema:
       name: CREAM
       type: number
       admin_ui: {order: 25, width: 200}
+    BbHTtmfyssM=:
+      name: ALGO
+      type: number
+      admin_ui: {order: 21.875, width: 200}
+    4Y3VjNW4Y0s=:
+      name: FIL
+      type: number
+      admin_ui: {order: 21.75, width: 200}
     gjL+vZ3u4XI=:
       name: AAVE
       type: number
       admin_ui: {order: 15, width: 200}
+    5ONNnXOsKzY=:
+      name: XTZ
+      type: number
+      admin_ui: {order: 20, width: 200}
     hqwtS65tZfI=:
       name: OMG
       type: number
       admin_ui: {order: 9, width: 200}
     ecQNpsKvmnE=:
-      name: USDT
+      name: DOT
       type: number
-      admin_ui: {order: 24, width: 200}
+      admin_ui: {order: 0.5, width: 200}
     ymgjOUTAd3g=:
       name: TRX
       type: number
       admin_ui: {order: 2, width: 200}
+    iRB7goBn+i4=:
+      name: ADA
+      type: number
+      admin_ui: {order: 25.5, width: 200}
     lHDl8SKw8k4=:
       name: OKB
       type: number
@@ -425,6 +461,10 @@ db_schema:
       name: TRYB
       type: number
       admin_ui: {order: 12, width: 200}
+    npneEbGecuU=:
+      name: MATIC
+      type: number
+      admin_ui: {order: 32, width: 200}
     1erjXnUcscs=:
       name: COMP
       type: number
@@ -677,6 +717,14 @@ db_schema:
       name: FIL
       type: number
       admin_ui: {order: 27, width: 200}
+    kk3Vt9RBY2Y=:
+      name: MATIC
+      type: number
+      admin_ui: {order: 30, width: 200}
+    HosqxJxPbA8=:
+      name: CREAM
+      type: number
+      admin_ui: {order: 30.5, width: 200}
     9eKq7rn42ZA=:
       name: XTZ
       type: number
@@ -757,6 +805,10 @@ db_schema:
       name: YFI
       type: number
       admin_ui: {order: 0, width: 200}
+    9E4g0zDE8a8=:
+      name: TRYB
+      type: number
+      admin_ui: {order: 11.5, width: 200}
     8P7jD__25sI=:
       name: BNB
       type: number
@@ -769,6 +821,10 @@ db_schema:
       name: time
       type: string
       admin_ui: {order: -1, width: 200}
+    eI+a0I0_OpM=:
+      name: PAXG
+      type: number
+      admin_ui: {order: 21.5, width: 200}
   access: {python_name: price_0924, app_id: XMRUQCPLTDBOTEB6, server: full, client: full,
     table_mapping_name: null, table_mapping_id: null, table_id: 136241}
 renamed: true

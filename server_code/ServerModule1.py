@@ -59,6 +59,7 @@ def query_prices(col_name, future_instrument):
       pass
   return dict_price_latest
 
+
 def read_price_table(coin, instrument):
   # Get the data from correct data table
   db_perp = app_tables.price_perp.search()
@@ -73,13 +74,22 @@ def read_price_table(coin, instrument):
     y_graph = [x[coin] for x in db_perp]
   elif instrument == 'USD':
     print('Instrument = USD')
-    y_graph = [x[coin] for x in db_spot]
+    try:
+      y_graph = [x[coin] for x in db_spot]
+    except:
+      y_graph = [x[coin] for x in db_perp]
   elif instrument == '0924':
     print('Instrument = 0924')
-    y_graph = [x[coin] for x in db_0924]
+    try:
+      y_graph = [x[coin] for x in db_0924]
+    except:
+      y_graph = [x[coin] for x in db_perp]
   else:
     print('Instrument = 0625 or other')
-    y_graph = [x[coin] for x in db_0625]
+    try:
+      y_graph = [x[coin] for x in db_0625]
+    except:
+      y_graph = [x[coin] for x in db_perp]
     
   return y_graph
 
@@ -388,9 +398,18 @@ def update_spread_chart(selected_values):
     #print('Loop: ',i)
     #print('Perp, 0625, 0924')
     #print(y_perp[i],y_future1[i],y_future2[i])
-    y_spread1.append(100 * (y_perp1[i] - y_future1[i]) / y_perp1[i])
-    y_spread2.append(100 * (y_perp2[i] - y_future2[i]) / y_perp2[i])
-    y_spread3.append(100 * (y_perp3[i] - y_future3[i]) / y_perp3[i])
+    try:
+      y_spread1.append(100 * (y_perp1[i] - y_future1[i]) / y_perp1[i])
+    except:
+      y_spread1.append(0)
+    try:
+      y_spread2.append(100 * (y_perp2[i] - y_future2[i]) / y_perp2[i])
+    except:
+      y_spread1.append(0)
+    try:
+      y_spread3.append(100 * (y_perp3[i] - y_future3[i]) / y_perp3[i])
+    except:
+      y_spread1.append(0)
   
   trace = go.Scatter(
     x = x_axis,
