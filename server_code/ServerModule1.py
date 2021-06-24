@@ -3,6 +3,7 @@
 # ---------------------------------------------------------
 # Missing:
 #   summary table, simplify future change, pot. issue different lengths data tables
+# Opt: Lending info
 ##############################################################
 
 
