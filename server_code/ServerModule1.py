@@ -430,7 +430,7 @@ def update_spread_chart(selected_values):
   # calculate spread
   x_axis = [x['time'] for x in db_funding]
   # y_perpx = first selected instrument
-  if instrument[0] == 'PERP':
+  '''if instrument[0] == 'PERP':
     print('Instrument1 = PERP')
     y_perp1 = [x[coin1] for x in db_perp]
     y_perp2 = [x[coin2] for x in db_perp]
@@ -461,13 +461,15 @@ def update_spread_chart(selected_values):
     print('Instrument2 = 0625 or other')
     y_future1 = [x[coin1] for x in db_0625]
     y_future2 = [x[coin2] for x in db_0625]
-    y_future3 = [x[coin3] for x in db_0625]    
+    y_future3 = [x[coin3] for x in db_0625]   ''' 
   
   #y_graph1 = read_price_table(coin, instrument[0]) -- Replace detailed calc by function read_price_table
-  '''y_perp1 = read_price_table(coin1, instrument[0])
+  y_perp1 = read_price_table(coin1, instrument[0])
   y_perp2 = read_price_table(coin2, instrument[0])
-  y_perp3 = read_price_table(coin3, instrument[0])'''
-  
+  y_perp3 = read_price_table(coin3, instrument[0])
+  y_future1 = read_price_table(coin1, instrument[1])
+  y_future2 = read_price_table(coin2, instrument[1])
+  y_future3 = read_price_table(coin3, instrument[1])
   
   
   
