@@ -328,6 +328,12 @@ def update_spread_chart(selected_values):
   coin2 = asset[1]
   coin3 = asset[2]
   
+  if instrument[0] == 'PERP':
+    print('Instrument1 = PERP')
+  elif instrument[0] == '0625':
+    print('Instrument1 = 0625')
+  else:
+    print('Instrument1 = 0924 or other')
   data = []
   # calculate spread
   x_axis = [x['time'] for x in db_funding]
