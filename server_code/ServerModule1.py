@@ -327,22 +327,51 @@ def update_spread_chart(selected_values):
   coin1 = asset[0]
   coin2 = asset[1]
   coin3 = asset[2]
-  
-  if instrument[0] == 'PERP':
-    print('Instrument1 = PERP')
-  elif instrument[0] == '0625':
-    print('Instrument1 = 0625')
-  else:
-    print('Instrument1 = 0924 or other')
   data = []
+  
   # calculate spread
   x_axis = [x['time'] for x in db_funding]
-  y_perp1 = [x[coin1] for x in db_perp]
-  y_perp2 = [x[coin2] for x in db_perp]
-  y_perp3 = [x[coin3] for x in db_perp]
-  y_future1 = [x[coin1] for x in db_0924]
-  y_future2 = [x[coin2] for x in db_0924]
-  y_future3 = [x[coin3] for x in db_0924]
+  # y_perpx = first selected instrument
+  if instrument[0] == 'PERP':
+    print('Instrument1 = PERP')
+    y_perp1 = [x[coin1] for x in db_perp]
+    y_perp2 = [x[coin2] for x in db_perp]
+    y_perp3 = [x[coin3] for x in db_perp]
+  elif instrument[0] == '0924':
+    print('Instrument1 = 0924')
+    y_perp1 = [x[coin1] for x in db_0924]
+    y_perp2 = [x[coin2] for x in db_0924]
+    y_perp3 = [x[coin3] for x in db_0924]
+  else:
+    print('Instrument1 = 0625 or other')
+    y_perp1 = [x[coin1] for x in db_0625]
+    y_perp2 = [x[coin2] for x in db_0625]
+    y_perp3 = [x[coin3] for x in db_0625]
+
+  # y_perpx = first selected instrument
+  if instrument[1] == 'PERP':
+    print('Instrument2 = PERP')
+    y_future1 = [x[coin1] for x in db_perp]
+    y_future2 = [x[coin2] for x in db_perp]
+    y_future3 = [x[coin3] for x in db_perp]
+  elif instrument[1] == '0924':
+    print('Instrument2 = 0924')
+    y_future1 = [x[coin1] for x in db_0924]
+    y_future2 = [x[coin2] for x in db_0924]
+    y_future3 = [x[coin3] for x in db_0924]
+  else:
+    print('Instrument2 = 0625 or other')
+    y_future1 = [x[coin1] for x in db_0625]
+    y_future2 = [x[coin2] for x in db_0625]
+    y_future3 = [x[coin3] for x in db_0625]    
+    
+  #y_perp1 = [x[coin1] for x in db_perp]
+  #y_perp2 = [x[coin2] for x in db_perp]
+  #y_perp3 = [x[coin3] for x in db_perp]
+  
+  #y_future1 = [x[coin1] for x in db_0924]
+  #y_future2 = [x[coin2] for x in db_0924]
+  #y_future3 = [x[coin3] for x in db_0924]
   
   y_spread1 = []
   y_spread2 = []
@@ -359,25 +388,25 @@ def update_spread_chart(selected_values):
     #print(y_perp[i],y_future1[i],y_future2[i])
     y_spread1.append(100 * (y_perp1[i] - y_future1[i]) / y_perp1[i])
     y_spread2.append(100 * (y_perp2[i] - y_future2[i]) / y_perp2[i])
-    y_spread3.append(100 * (y_perp3[i] - y_future2[i]) / y_perp3[i])
+    y_spread3.append(100 * (y_perp3[i] - y_future3[i]) / y_perp3[i])
   
   trace = go.Scatter(
     x = x_axis,
     y = y_spread1,
     mode = 'lines',
-    name = coin1) #coin + ': Perp-0625')
+    name = coin1 + ': ' + instrument[0] + ' - ' + instrument[1]) 
   data.append(trace)
   trace = go.Scatter(
     x = x_axis,
     y = y_spread2,
     mode = 'lines',
-    name = coin2) #coin + ': Perp-0924')
+    name = coin2 + ': ' + instrument[0] + ' - ' + instrument[1]) 
   data.append(trace)
   trace = go.Scatter(
     x = x_axis,
     y = y_spread3,
     mode = 'lines',
-    name = coin3) #coin + ': Perp-0924')
+    name = coin3 + ': ' + instrument[0] + ' - ' + instrument[1]) 
   data.append(trace)
   return data
   
