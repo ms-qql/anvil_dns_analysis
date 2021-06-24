@@ -59,6 +59,29 @@ def query_prices(col_name, future_instrument):
       pass
   return dict_price_latest
 
+def read_price_chart(asset, instrument):
+  # Get the data from correct data table
+  db_perp = app_tables.price_perp.search()
+  db_0625 = app_tables.price_0625.search()
+  db_0924 = app_tables.price_0924.search()
+  #db_1231 = app_tables.price_1231.search()
+  db_spot = app_tables.price_spot.search()
+ 
+  # y_graphx = first selected instrument
+  if instrument == 'PERP':
+    print('Instrument = PERP')
+    y_graph = [x[coin] for x in db_perp]
+  elif instrument == 'USD':
+    print('Instrument = USD')
+    y_graph = [x[coin] for x in db_spot]
+  elif instrument == '0924':
+    print('Instrument = 0924')
+    y_graph = [x[coin] for x in db_0924]
+  else:
+    print('Instrument = 0625 or other')
+    y_graph = [x[coin] for x in db_0625]
+    
+  return y_graph
 
 
 # ---------------------------------------------------------------------------------
@@ -160,6 +183,7 @@ def update_price_chart(selected_values):
   db_0625 = app_tables.price_0625.search()
   db_0924 = app_tables.price_0924.search()
   #db_1231 = app_tables.price_1231.search()
+  db_spot = app_tables.price_spot.search()
   db_funding = read_funding_table()
 
   asset = selected_values[0] # list of assets
@@ -169,19 +193,45 @@ def update_price_chart(selected_values):
   coin1 = asset[0] + '-' + instrument[0]
   coin2 = asset[0] + '-' + instrument[1]
   coin3 = asset[0] + '-' + instrument[2]
-    
+  print('Selected Instruments: ')
+  print(coin1, coin2, coin3)
+  
   data = []
   x_axis = [x['time'] for x in db_funding]
-  y_perp = [x[coin] for x in db_perp]
+  # y_graphx = first selected instrument
+  if instrument[0] == 'PERP':
+    print('Instrument1 = PERP')
+    y_graph1 = [x[coin] for x in db_perp]
+    y_graph2 = [x[coin] for x in db_perp]
+    y_graph3 = [x[coin] for x in db_perp]
+  elif instrument[0] == 'USD':
+    print('Instrument1 = USD')
+    y_graph1 = [x[coin] for x in db_spot]
+    y_graph2 = [x[coin] for x in db_spot]
+    y_graph3 = [x[coin] for x in db_spot]
+  elif instrument[0] == '0924':
+    print('Instrument1 = 0924')
+    y_graph1 = [x[coin] for x in db_0924]
+    y_graph2 = [x[coin] for x in db_0924]
+    y_graph3 = [x[coin] for x in db_0924]
+  else:
+    print('Instrument1 = 0625 or other')
+    y_graph1 = [x[coin1] for x in db_0625]
+    y_graph2 = [x[coin2] for x in db_0625]
+    y_graph3 = [x[coin3] for x in db_0625]
+  
+  y_graph2 = read_price_table(coin, instrument[1])
+  #y_perp = [x[coin] for x in db_perp]
+  
   trace = go.Scatter(
     x = x_axis,
-    y = y_perp,
+    y = y_graph1,
     mode = 'lines',
     name = coin1)
   data.append(trace)
   trace = go.Scatter(
     x = x_axis,
-    y = [x[coin] for x in db_0625],
+    y = y_graph2,
     mode = 'lines',
     name = coin2)
   data.append(trace)
@@ -194,6 +244,71 @@ def update_price_chart(selected_values):
   return data
   
 
+@anvil.server.callable
+@anvil.server.background_task
+def update_price_perp_table():
+    global ftx_api_key
+    global ftx_api_secret
+ 
+    client = _ftx.FtxClient(api_key=ftx_api_key, api_secret=ftx_api_secret)
+    
+    # Automatic list creation based on data table
+    #future_instruments = [r['name'] for r in app_tables.instruments.search()]
+    #future_instruments.remove('USD') # Remove USD item, to keep only futures
+    #future_instruments.remove('1231') # Remove item, as no valid contracts yet
+    future_instruments = ['USD','PERP']
+    print(future_instruments)
+    
+    for future_instrument in future_instruments:
+      print(future_instrument)
+      # Read current price table & extract column names and store as list
+      if future_instrument == 'PERP':
+        price_old = app_tables.price_perp.search()
+        price_columns = app_tables.price_perp.list_columns()
+      elif future_instrument == 'USD':
+        price_old = app_tables.price_spot.search() 
+        price_columns = app_tables.price_spot.list_columns()
+      elif future_instrument == '0625':
+        price_old = app_tables.price_0625.search() 
+        price_columns = app_tables.price_0625.list_columns()
+      elif future_instrument == '0924':
+        price_old = app_tables.price_0924.search()  
+        price_columns = app_tables.price_0924.list_columns()
+      elif future_instrument == '1231':
+        price_old = app_tables.price_1231.search()  
+        price_columns = app_tables.price_1231.list_columns()
+      else:
+        print('no valid data table for: ', future_instrument)
+
+    #print(price_columns[0]['name'])
+    col_name = []
+    for i in range(len(price_columns)):
+      col_name_add = price_columns[i]['name']
+      col_name.append(col_name_add)
+    col_name.remove('time') # Remove time column, as it will be added with new request
+    #print('Column names:')
+    #print(col_name)
+    
+    for future_instrument in future_instruments:
+      # Query new prices and store in relevant data table
+      dict_price_latest = query_prices(col_name, future_instrument)
+      if future_instrument == 'PERP':
+        app_tables.price_perp.add_row(**dict_price_latest) # Add row to pricing data table
+      elif future_instrument == 'USD':
+        app_tables.price_spot.add_row(**dict_price_latest) # Add row to pricing data table
+      elif future_instrument == '0625':
+        app_tables.price_0625.add_row(**dict_price_latest) # Add row to pricing data table
+      elif future_instrument == '0924':
+        app_tables.price_0924.add_row(**dict_price_latest) # Add row to pricing data table
+      elif future_instrument == '1231':
+        app_tables.price_1231.add_row(**dict_price_latest) # Add row to pricing data table
+      else:
+        print('no valid data table for: ', future_instrument)    
+    print(dict_price_latest)
+    return
+
+
+'''
 @anvil.server.callable
 @anvil.server.background_task
 def update_price_perp_table():
@@ -250,7 +365,7 @@ def update_price_perp_table():
       else:
         print('no valid data table for: ', future_instrument)    
     print(dict_price_latest)
-    return
+    return'''
 
 
 @anvil.server.callable
