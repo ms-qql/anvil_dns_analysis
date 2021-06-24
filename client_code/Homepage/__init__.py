@@ -52,7 +52,7 @@ class Homepage(HomepageTemplate):
     # Initialize asset & instruments
     asset1 = 'BTC'
     asset2 = 'ETH'
-    asset3 = 'MATIC'
+    asset3 = 'LINK'
     instrument1 = 'PERP'
     instrument2 = '0924'
     instrument3 = '1231'

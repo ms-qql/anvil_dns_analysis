@@ -160,7 +160,7 @@ def update_price_chart(selected_values):
   db_funding = read_funding_table()
 
   asset = selected_values[0] # list of assets
-  instrument = selected_values[1] # list of unstruments
+  instrument = selected_values[1] # list of instruments
   
   coin = asset[0]
   coin1 = asset[0] + '-' + instrument[0]
@@ -321,44 +321,57 @@ def update_spread_chart(selected_values):
   db_funding = read_funding_table()
 
   asset = selected_values[0] # list of assets
-  instrument = selected_values[1] # list of unstruments
+  instrument = selected_values[1] # list of instruments
+  print('Selected instruments: ',instrument)
   
-  coin = asset[0]
-  coin1 = asset[0] + '-' + instrument[0]
-  coin2 = asset[0] + '-' + instrument[1]
-  coin3 = asset[0] + '-' + instrument[2]
-    
+  coin1 = asset[0]
+  coin2 = asset[1]
+  coin3 = asset[2]
+  
   data = []
   # calculate spread
   x_axis = [x['time'] for x in db_funding]
-  y_perp = [x[coin] for x in db_perp]
-  y_future1 = [x[coin] for x in db_0625]
-  y_future2 = [x[coin] for x in db_0924]
+  y_perp1 = [x[coin1] for x in db_perp]
+  y_perp2 = [x[coin2] for x in db_perp]
+  y_perp3 = [x[coin3] for x in db_perp]
+  y_future1 = [x[coin1] for x in db_0924]
+  y_future2 = [x[coin2] for x in db_0924]
+  y_future3 = [x[coin3] for x in db_0924]
+  
   y_spread1 = []
   y_spread2 = []
-  print('Length perp: ', len(y_perp))
+  y_spread3 = []
+  print('Length perp1: ', len(y_perp1))
+  print('Length perp2: ', len(y_perp2))
+  print('Length perp3: ', len(y_perp3))
   print('Length Fut1: ', len(y_future1))
   print('Length Fut2: ', len(y_future2))
-  for i in range(len(y_perp)):
-    print('Loop: ',i)
-    print('Perp, 0625, 0924')
-    print(y_perp[i],y_future1[i],y_future2[i])
-    y_spread1.append(100 * (y_perp[i] - y_future1[i]) / y_perp[i])
-    y_spread2.append(100 * (y_perp[i] - y_future2[i]) / y_perp[i])
-  #print('Y_Spread1: ', y_spread1)
-  #print('Y_Spread2: ', y_spread2)
+  print('Length Fut3: ', len(y_future3))
+  for i in range(len(y_perp1)):
+    #print('Loop: ',i)
+    #print('Perp, 0625, 0924')
+    #print(y_perp[i],y_future1[i],y_future2[i])
+    y_spread1.append(100 * (y_perp1[i] - y_future1[i]) / y_perp1[i])
+    y_spread2.append(100 * (y_perp2[i] - y_future2[i]) / y_perp2[i])
+    y_spread3.append(100 * (y_perp3[i] - y_future2[i]) / y_perp3[i])
   
   trace = go.Scatter(
     x = x_axis,
     y = y_spread1,
     mode = 'lines',
-    name = coin + ': Perp-0625')
+    name = coin1) #coin + ': Perp-0625')
   data.append(trace)
   trace = go.Scatter(
     x = x_axis,
     y = y_spread2,
     mode = 'lines',
-    name = coin + ': Perp-0924')
+    name = coin2) #coin + ': Perp-0924')
+  data.append(trace)
+  trace = go.Scatter(
+    x = x_axis,
+    y = y_spread3,
+    mode = 'lines',
+    name = coin3) #coin + ': Perp-0924')
   data.append(trace)
   return data
   
@@ -401,7 +414,7 @@ def update_imbalance_chart(selected_values):
   print('Length Fund: ', len(y_fund1))
   print('Length Fut: ', len(y_future))
   for i in range(len(y_future)):
-    print('Loop: ',i)
+    #print('Loop: ',i)
     #print('Perp, 0625, 0924')
     #print(y_perp[i],y_future1[i],y_future2[i])
     try:
@@ -420,9 +433,9 @@ def update_imbalance_chart(selected_values):
       y_imbalance3.append(( 0 - y_spread[i]) / (24 * y_fund3[i]))
     except:
       y_imbalance3.append(0)
-  print('Y_Imbalance1: ', y_imbalance1)
-  print('Y_Imbalance2: ', y_imbalance2)
-  print('Y_Imbalance3: ', y_imbalance3)
+  #print('Y_Imbalance1: ', y_imbalance1)
+  #print('Y_Imbalance2: ', y_imbalance2)
+  #print('Y_Imbalance3: ', y_imbalance3)
   
   trace = go.Scatter(
     x = x_axis,
