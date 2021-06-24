@@ -59,7 +59,7 @@ def query_prices(col_name, future_instrument):
       pass
   return dict_price_latest
 
-def read_price_chart(asset, instrument):
+def read_price_table(coin, instrument):
   # Get the data from correct data table
   db_perp = app_tables.price_perp.search()
   db_0625 = app_tables.price_0625.search()
@@ -198,30 +198,10 @@ def update_price_chart(selected_values):
   
   data = []
   x_axis = [x['time'] for x in db_funding]
-  # y_graphx = first selected instrument
-  if instrument[0] == 'PERP':
-    print('Instrument1 = PERP')
-    y_graph1 = [x[coin] for x in db_perp]
-    y_graph2 = [x[coin] for x in db_perp]
-    y_graph3 = [x[coin] for x in db_perp]
-  elif instrument[0] == 'USD':
-    print('Instrument1 = USD')
-    y_graph1 = [x[coin] for x in db_spot]
-    y_graph2 = [x[coin] for x in db_spot]
-    y_graph3 = [x[coin] for x in db_spot]
-  elif instrument[0] == '0924':
-    print('Instrument1 = 0924')
-    y_graph1 = [x[coin] for x in db_0924]
-    y_graph2 = [x[coin] for x in db_0924]
-    y_graph3 = [x[coin] for x in db_0924]
-  else:
-    print('Instrument1 = 0625 or other')
-    y_graph1 = [x[coin1] for x in db_0625]
-    y_graph2 = [x[coin2] for x in db_0625]
-    y_graph3 = [x[coin3] for x in db_0625]
-  
+  # y_graphx = read correct data table based on instrument selection 
+  y_graph1 = read_price_table(coin, instrument[0])
   y_graph2 = read_price_table(coin, instrument[1])
-  #y_perp = [x[coin] for x in db_perp]
+  y_graph3 = read_price_table(coin, instrument[2])
   
   trace = go.Scatter(
     x = x_axis,
@@ -237,7 +217,7 @@ def update_price_chart(selected_values):
   data.append(trace)
   trace = go.Scatter(
     x = x_axis,
-    y = [x[coin] for x in db_0924],
+    y = y_graph3,
     mode = 'lines',
     name = coin3)
   data.append(trace)
@@ -482,7 +462,17 @@ def update_spread_chart(selected_values):
     y_future1 = [x[coin1] for x in db_0625]
     y_future2 = [x[coin2] for x in db_0625]
     y_future3 = [x[coin3] for x in db_0625]    
-    
+  
+  #y_graph1 = read_price_table(coin, instrument[0]) -- Replace detailed calc by function read_price_table
+  '''y_perp1 = read_price_table(coin1, instrument[0])
+  y_perp2 = read_price_table(coin2, instrument[0])
+  y_perp3 = read_price_table(coin3, instrument[0])'''
+  
+  
+  
+  
+  
+  
   #y_perp1 = [x[coin1] for x in db_perp]
   #y_perp2 = [x[coin2] for x in db_perp]
   #y_perp3 = [x[coin3] for x in db_perp]
