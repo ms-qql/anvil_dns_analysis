@@ -2,7 +2,7 @@
 # v0.1: initial version 
 # ---------------------------------------------------------
 # Missing:
-#   spot-USD values, summary table, simplify future change
+#   summary table, simplify future change, pot. issue different lengths data tables
 ##############################################################
 
 
