@@ -285,7 +285,34 @@ components:
       spacing_below: small, background: ''}
     name: card_2
     layout_properties: {grid_position: 'IYIUIC,BNGDMV', full_width_row: true}
-    components: []
+    components:
+    - type: DataGrid
+      properties:
+        role: null
+        columns:
+        - {id: YJLKPY, title: Name, data_key: name}
+        - {id: BYUCII, title: Funding (24h), data_key: Funding (24h)}
+        - {id: KOEXMW, title: Spread (USD-PERP), data_key: Spread (USD-PERP)}
+        - {id: FQUORS, title: Spread (PERP-Fut), data_key: Spread (PERP-Fut)}
+        - {id: VHFOHS, title: Imbal (USD-PERP), data_key: Imbal (USD-PERP)}
+        - {id: MEZVOB, title: Imbal (PERP - Fut), data_key: Imbal (PERP - Fut)}
+        auto_header: true
+        tooltip: ''
+        border: ''
+        foreground: ''
+        rows_per_page: 20
+        visible: true
+        show_page_controls: true
+        spacing_above: small
+        spacing_below: small
+        background: ''
+      name: funding_table
+      layout_properties: {grid_position: 'FGKQEL,SIMTZV', full_width_row: true}
+      components:
+      - type: RepeatingPanel
+        properties: {spacing_above: none, spacing_below: none, item_template: Homepage.RowTemplate3}
+        name: repeating_panel_1
+        layout_properties: {}
 - type: FlowPanel
   properties: {}
   name: navbar_links
