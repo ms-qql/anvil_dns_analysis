@@ -539,36 +539,55 @@ def store_data(file):
 
 @anvil.server.callable
 def test():
-  # test code
-  #funding_today = app_tables.funding.search(q.greater_than_or_equal_to(datetime.date.today()))
-  #people_over_50 = app_tables.people.search(age=q.greater_than(50))
+  db_perp = app_tables.price_perp.search()
+  db_fut = app_tables.price_0924.search()
   db_funding = app_tables.funding.search()
+  db_funding_table = app_tables.funding_table.search()
+  # delete all existing entries in funding table
+  for row in db_funding_table:
+    row.delete()
   funding_columns = app_tables.funding.list_columns()
+  #funding_columns.remove('time') # Remove time item, to keep only assets
   #funding_latest = db_funding[:10]
   #funding_latest_time = [x['time'] for x in funding_latest]
   #print(funding_latest_time)
-  #funding_latest = db_funding[:10]
-  #funding_latest_time = [x['AVAX'] for x in funding_latest]
-  #print(funding_latest_time)
+
   
   # extract column names and store as list
   #print(funding_columns[0]['name'])   
   col_name = []
   for i in range(len(funding_columns)):
-    #print(funding_columns[i]['name'])
-    col_name_add = funding_columns[i]['name']
-    print(col_name_add)
-    col_name.append(col_name_add)
-    # extract fundings
-    funding_latest = db_funding[:10]
-    funding_latest_coin = [x[col_name_add] for x in funding_latest]
+    asset = funding_columns[i]['name']
+    print(asset)
+    col_name.append(asset)
+    # extract fundings for last 24h
+    funding_latest = db_funding[:24]
+    funding_latest_coin = [x[asset] for x in funding_latest] * 100
     try:
-      funding_average = sum(funding_latest_coin) / len(funding_latest_coin)
+      funding_24h = sum(funding_latest_coin)# Sum of last 24 fundings   / len(funding_latest_coin)
     except:
-      funding_average = 0.0
-    print(funding_average)
+      funding_24h = 0.0
+      
+    # extract latest spread
+    perp_latest = db_perp[:1]
+    fut_latest = db_fut[:1]
+    perp_latest_coin = [x[asset] for x in perp_latest]
+    fut_latest_coin = [x[asset] for x in fut_latest]
+    #print(asset, ' - prices:')
+    #print(perp_latest_coin, fut_latest_coin)
+    try:
+      spread_perp = (100 * (perp_latest_coin[0] - fut_latest_coin[0]) / perp_latest_coin[0])
+    except:
+      spread_perp = 0.0
+    try:
+      imbalance_perp = ( 0 - spread_perp) / funding_24h
+    except:
+      imbalance_perp = 0.0
+    app_tables.funding_table.add_row(name=asset,funding_24h=funding_24h,spread_perp_fut=spread_perp,imbal_perp_fut=imbalance_perp)
+    print(funding_24h, spread_perp)
   print(col_name)
   
   return
-   
+
+  
       

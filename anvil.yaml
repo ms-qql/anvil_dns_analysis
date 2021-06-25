@@ -627,10 +627,6 @@ db_schema:
       name: FIL
       type: number
       admin_ui: {order: 32, width: 200}
-    4jZz18daYBk=:
-      name: Index
-      type: number
-      admin_ui: {order: 17, width: 200}
     7eAoY9oGTLY=:
       name: WAVES
       type: number
@@ -647,14 +643,6 @@ db_schema:
       name: ETH
       type: number
       admin_ui: {order: 4, width: 200}
-    ePDgrPCs57A=:
-      name: USDT
-      type: number
-      admin_ui: {order: 35, width: 200}
-    NpUQEa0_hf0=:
-      name: BTMX
-      type: number
-      admin_ui: {order: 29, width: 200}
     aLlMB3YZT3U=:
       name: EOS
       type: number
@@ -678,27 +666,27 @@ db_schema:
   python_name: funding_table
   columns:
     +0j_q8EXS2w=:
-      name: Imbal (USD-PERP)
+      name: imbal_usd_perp
       type: number
       admin_ui: {order: 4, width: 200}
     QQVOnRLGImU=:
-      name: Spread (PERP-Fut)
+      name: spread_perp_fut
       type: number
-      admin_ui: {order: 3, width: 200}
+      admin_ui: {order: 1.5, width: 200}
     SgKULeKgd7E=:
-      name: Spread (USD-PERP)
+      name: spread_usd_perp
       type: number
       admin_ui: {order: 2, width: 200}
     THV1U4mFLf8=:
-      name: Imbal (PERP - Fut)
+      name: imbal_perp_fut
       type: number
-      admin_ui: {order: 5, width: 200}
+      admin_ui: {order: 1.75, width: 200}
     _vCvNcXkhMc=:
       name: name
       type: string
       admin_ui: {order: 0, width: 200}
     dzMrgXVxz80=:
-      name: Funding (24h)
+      name: funding_24h
       type: number
       admin_ui: {order: 1, width: 200}
   access: {python_name: funding_table, app_id: XMRUQCPLTDBOTEB6, server: full, client: full,
