@@ -536,7 +536,39 @@ def store_data(file):
       #app_tables.price_0924.add_row(**d) 
       app_tables.price_spot.add_row(**d) 
       #app_tables.spread_long.add_row(**d) 
-      
-      
-      
+
+@anvil.server.callable
+def test():
+  # test code
+  #funding_today = app_tables.funding.search(q.greater_than_or_equal_to(datetime.date.today()))
+  #people_over_50 = app_tables.people.search(age=q.greater_than(50))
+  db_funding = app_tables.funding.search()
+  funding_columns = app_tables.funding.list_columns()
+  #funding_latest = db_funding[:10]
+  #funding_latest_time = [x['time'] for x in funding_latest]
+  #print(funding_latest_time)
+  #funding_latest = db_funding[:10]
+  #funding_latest_time = [x['AVAX'] for x in funding_latest]
+  #print(funding_latest_time)
+  
+  # extract column names and store as list
+  #print(funding_columns[0]['name'])   
+  col_name = []
+  for i in range(len(funding_columns)):
+    #print(funding_columns[i]['name'])
+    col_name_add = funding_columns[i]['name']
+    print(col_name_add)
+    col_name.append(col_name_add)
+    # extract fundings
+    funding_latest = db_funding[:10]
+    funding_latest_coin = [x[col_name_add] for x in funding_latest]
+    try:
+      funding_average = sum(funding_latest_coin) / len(funding_latest_coin)
+    except:
+      funding_average = 0.0
+    print(funding_average)
+  print(col_name)
+  
+  return
+   
       

@@ -172,6 +172,11 @@ class Homepage(HomepageTemplate):
     anvil.server.call('update_price_future_table')
     alert('check the Data Tables in the IDE', title='records have been added to your data table')
 
+  def test_button_click(self, **event_args):
+    """This method is called when the button is clicked"""
+    anvil.server.call('test')
+
+
 
 
 

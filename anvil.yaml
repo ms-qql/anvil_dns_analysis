@@ -673,6 +673,36 @@ db_schema:
       admin_ui: {order: 8, width: 200}
   access: {python_name: funding, app_id: XMRUQCPLTDBOTEB6, server: full, client: full,
     table_mapping_name: null, table_mapping_id: null, table_id: 135868}
+- name: funding_table
+  id: 137064
+  python_name: funding_table
+  columns:
+    +0j_q8EXS2w=:
+      name: Imbal (USD-PERP)
+      type: number
+      admin_ui: {order: 4, width: 200}
+    QQVOnRLGImU=:
+      name: Spread (PERP-Fut)
+      type: number
+      admin_ui: {order: 3, width: 200}
+    SgKULeKgd7E=:
+      name: Spread (USD-PERP)
+      type: number
+      admin_ui: {order: 2, width: 200}
+    THV1U4mFLf8=:
+      name: Imbal (PERP - Fut)
+      type: number
+      admin_ui: {order: 5, width: 200}
+    _vCvNcXkhMc=:
+      name: name
+      type: string
+      admin_ui: {order: 0, width: 200}
+    dzMrgXVxz80=:
+      name: Funding (24h)
+      type: number
+      admin_ui: {order: 1, width: 200}
+  access: {python_name: funding_table, app_id: XMRUQCPLTDBOTEB6, server: full, client: full,
+    table_mapping_name: null, table_mapping_id: null, table_id: 137064}
 - name: price_0924
   id: 136241
   python_name: price_0924
