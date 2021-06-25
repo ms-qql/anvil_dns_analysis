@@ -15,6 +15,7 @@ selected_values = []
 # chart titles
 charttitle_spread = 'Spread ((Instr.1 - Instr.2) / Instr.1 * 100)'
 charttitle_imbalance = 'Imbalance (0 - spread) / (24 * funding)'
+charttitle_funding = 'Funding (%) - [Longs pay Shorts if pos.]'
 
 class Homepage(HomepageTemplate):
   def __init__(self, **properties):
@@ -39,7 +40,7 @@ class Homepage(HomepageTemplate):
     # Update Funding Graph
     plot_data = anvil.server.call('update_funding_chart',selected_values)
     self.funding_plot.data = plot_data #get data from server
-    self.funding_plot.layout = {'title': 'Funding (%)','xaxis': {'title': 'date'}} # specify layout
+    self.funding_plot.layout = {'title': charttitle_funding,'xaxis': {'title': 'date'}} # specify layout
     # Update Spread Graph
     plot_data = anvil.server.call('update_spread_chart',selected_values)
     self.spread_plot.data = plot_data #get data from server
@@ -80,7 +81,7 @@ class Homepage(HomepageTemplate):
     # Update Funding Graph
     plot_data = anvil.server.call('update_funding_chart',selected_values)
     self.funding_plot.data = plot_data #get data from server
-    self.funding_plot.layout = {'title': 'Funding (%)','xaxis': {'title': 'date'}} # specify layout
+    self.funding_plot.layout = {'title': charttitle_funding,'xaxis': {'title': 'date'}} # specify layout
     # Update Spread Graph
     plot_data = anvil.server.call('update_spread_chart',selected_values)
     self.spread_plot.data = plot_data #get data from server
@@ -111,7 +112,7 @@ class Homepage(HomepageTemplate):
     # Update Funding Graph
     plot_data = anvil.server.call('update_funding_chart',selected_values)
     self.funding_plot.data = plot_data #get data from server
-    self.funding_plot.layout = {'title': 'Funding (%)','xaxis': {'title': 'date'}} # specify layout
+    self.funding_plot.layout = {'title': charttitle_funding,'xaxis': {'title': 'date'}} # specify layout
     # Update Spread Graph
     plot_data = anvil.server.call('update_spread_chart',selected_values)
     self.spread_plot.data = plot_data #get data from server
@@ -142,7 +143,7 @@ class Homepage(HomepageTemplate):
     # Update Funding Graph
     plot_data = anvil.server.call('update_funding_chart',selected_values)
     self.funding_plot.data = plot_data #get data from server
-    self.funding_plot.layout = {'title': 'Funding (%)','xaxis': {'title': 'date'}} # specify layout
+    self.funding_plot.layout = {'title': charttitle_funding,'xaxis': {'title': 'date'}} # specify layout
     # Update Spread Graph
     plot_data = anvil.server.call('update_spread_chart',selected_values)
     self.spread_plot.data = plot_data #get data from server
@@ -177,6 +178,8 @@ class Homepage(HomepageTemplate):
   def test_button_click(self, **event_args):
     """This method is called when the button is clicked"""
     anvil.server.call('update_overview_table')
+    #Update Funding Overview Table
+    self.repeating_panel_overview_table.items = anvil.server.call('read_overview_table')
 
 
 
