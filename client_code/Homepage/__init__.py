@@ -48,6 +48,8 @@ class Homepage(HomepageTemplate):
     plot_data = anvil.server.call('update_imbalance_chart',selected_values)
     self.imbalance_plot.data = plot_data #get data from server
     self.imbalance_plot.layout = {'title': charttitle_imbalance,'xaxis': {'title': 'date'}} # specify layout
+    #Update Funding Overview Table
+    self.repeating_panel_overview_table.items = anvil.server.call('read_overview_table')
     
   # -------------- Own functions ----------------------------------  
   
@@ -174,7 +176,7 @@ class Homepage(HomepageTemplate):
 
   def test_button_click(self, **event_args):
     """This method is called when the button is clicked"""
-    anvil.server.call('test')
+    anvil.server.call('update_overview_table')
 
 
 

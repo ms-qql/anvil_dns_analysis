@@ -137,6 +137,10 @@ db_schema:
       name: COMP
       type: number
       admin_ui: {order: 1, width: 200}
+    R7GM_sYOLDk=:
+      name: AVAX
+      type: number
+      admin_ui: {order: 36, width: 200}
     zIuTbtHjau4=:
       name: CREAM
       type: number

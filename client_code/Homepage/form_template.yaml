@@ -290,29 +290,31 @@ components:
       properties:
         role: null
         columns:
-        - {id: YJLKPY, title: Name, data_key: name}
-        - {id: BYUCII, title: Funding (24h), data_key: Funding (24h)}
-        - {id: KOEXMW, title: Spread (USD-PERP), data_key: Spread (USD-PERP)}
-        - {id: FQUORS, title: Spread (PERP-Fut), data_key: Spread (PERP-Fut)}
-        - {id: VHFOHS, title: Imbal (USD-PERP), data_key: Imbal (USD-PERP)}
-        - {id: MEZVOB, title: Imbal (PERP - Fut), data_key: Imbal (PERP - Fut)}
+        - {id: MJRKDX, title: Asset, data_key: name}
+        - {id: KHPPRI, title: Funding 24h, data_key: funding_24h}
+        - {id: NYWKRH, title: Spread Perp_fut, data_key: spread_perp_fut}
+        - {id: KGYJMY, title: Imbal Perp_fut, data_key: imbal_perp_fut}
+        - {id: SYTHCC, title: Spread Usd_perp, data_key: spread_usd_perp}
+        - {id: AFMORA, title: Imbal Usd_perp, data_key: imbal_usd_perp}
         auto_header: true
         tooltip: ''
         border: ''
         foreground: ''
-        rows_per_page: 20
+        rows_per_page: 50
         visible: true
-        show_page_controls: true
+        show_page_controls: false
         spacing_above: small
         spacing_below: small
         background: ''
-      name: funding_table
-      layout_properties: {grid_position: 'FGKQEL,SIMTZV', full_width_row: true}
+      name: data_grid_overview_table
+      layout_properties: {grid_position: 'ZOBDSG,QUQHDU', full_width_row: true}
       components:
       - type: RepeatingPanel
-        properties: {spacing_above: none, spacing_below: none, item_template: Homepage.RowTemplate3}
-        name: repeating_panel_1
-        layout_properties: {}
+        properties: {role: null, tooltip: '', border: solid gray 1px, foreground: '',
+          items: null, visible: true, spacing_above: none, spacing_below: none, item_template: Homepage.RowTemplate3,
+          background: ''}
+        name: repeating_panel_overview_table
+        layout_properties: {pinned: false}
 - type: FlowPanel
   properties: {}
   name: navbar_links

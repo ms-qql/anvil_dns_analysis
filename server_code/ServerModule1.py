@@ -538,8 +538,16 @@ def store_data(file):
       #app_tables.spread_long.add_row(**d) 
 
 @anvil.server.callable
-def test():
+def read_overview_table():
+  return app_tables.funding_table.search(tables.order_by("funding_24h", ascending=False))
+
+  #sorted_by_name = app_tables.people.search(tables.order_by("name", ascending=False))
+  #self.repeating_panel_1.items = sorted_by_name
+      
+@anvil.server.callable
+def update_overview_table():
   db_perp = app_tables.price_perp.search()
+  db_spot = app_tables.price_spot.search()
   db_fut = app_tables.price_0924.search()
   db_funding = app_tables.funding.search()
   db_funding_table = app_tables.funding_table.search()
@@ -570,8 +578,10 @@ def test():
       
     # extract latest spread
     perp_latest = db_perp[:1]
+    spot_latest = db_spot[:1]
     fut_latest = db_fut[:1]
     perp_latest_coin = [x[asset] for x in perp_latest]
+    spot_latest_coin = [x[asset] for x in spot_latest]
     fut_latest_coin = [x[asset] for x in fut_latest]
     #print(asset, ' - prices:')
     #print(perp_latest_coin, fut_latest_coin)
@@ -580,14 +590,25 @@ def test():
     except:
       spread_perp = 0.0
     try:
+      spread_spot = (100 * (spot_latest_coin[0] - perp_latest_coin[0]) / spot_latest_coin[0])
+    except:
+      spread_spot = 0.0
+    try:
       imbalance_perp = ( 0 - spread_perp) / funding_24h
     except:
       imbalance_perp = 0.0
-    app_tables.funding_table.add_row(name=asset,funding_24h=funding_24h,spread_perp_fut=spread_perp,imbal_perp_fut=imbalance_perp)
-    print(funding_24h, spread_perp)
-  print(col_name)
-  
+    try:
+      imbalance_spot = ( 0 - spread_spot) / funding_24h
+    except:
+      imbalance_spot = 0.0
+    app_tables.funding_table.add_row(name=asset,funding_24h=funding_24h,spread_perp_fut=spread_perp,imbal_perp_fut=imbalance_perp,
+                                     spread_usd_perp=spread_spot,imbal_usd_perp=imbalance_spot)
+    print(funding_24h, spread_perp,spread_spot)
+  print(col_name)  
   return
 
-  
+
+@anvil.server.callable
+def test():
+  pass
       
