@@ -2,7 +2,7 @@
 # v0.1: initial version 
 # ---------------------------------------------------------
 # Missing:
-#   summary table, simplify future change, pot. issue different lengths data tables
+# simplify future change, pot. issue different lengths data tables (check at import)
 # Opt: Lending info
 ##############################################################
 
