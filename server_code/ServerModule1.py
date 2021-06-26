@@ -63,12 +63,12 @@ def query_prices(col_name, future_instrument):
 
 def read_price_table(coin, instrument):
   # Get the data from correct data table
-  db_perp = app_tables.price_perp.search()
-  db_0625 = app_tables.price_0625.search()
-  db_0924 = app_tables.price_0924.search()
+  db_perp = app_tables.price_perp.search(tables.order_by("time", ascending=True))
+  #db_0625 = app_tables.price_0625.search(tables.order_by("time", ascending=True))
+  db_0924 = app_tables.price_0924.search(tables.order_by("time", ascending=True))
   #db_1231 = app_tables.price_1231.search()
-  db_spot = app_tables.price_spot.search()
- 
+  db_spot = app_tables.price_spot.search(tables.order_by("time", ascending=True))
+
   # y_graphx = first selected instrument
   if instrument == 'PERP':
     print('Instrument = PERP')
@@ -100,7 +100,7 @@ def read_price_table(coin, instrument):
 
 @anvil.server.callable
 def read_funding_table():
-  return app_tables.funding.search()
+  return app_tables.funding.search(tables.order_by("time", ascending=True))
 
 @anvil.server.callable
 def update_funding_chart(selected_values):
@@ -190,12 +190,12 @@ def update_funding_table():
 @anvil.server.callable
 def update_price_chart(selected_values):
   # Get the data from our server function, and store it as 'db_funding'
-  db_perp = app_tables.price_perp.search()
-  db_0625 = app_tables.price_0625.search()
-  db_0924 = app_tables.price_0924.search()
+  #db_perp = app_tables.price_perp.search(tables.order_by("time", ascending=True))
+  #db_0625 = app_tables.price_0625.search(tables.order_by("time", ascending=True))
+  #db_0924 = app_tables.price_0924.search(tables.order_by("time", ascending=True))
   #db_1231 = app_tables.price_1231.search()
-  db_spot = app_tables.price_spot.search()
-  db_funding = read_funding_table()
+  #db_spot = app_tables.price_spot.search(tables.order_by("time", ascending=True))
+  db_funding = app_tables.funding.search(tables.order_by("time", ascending=True))
 
   asset = selected_values[0] # list of assets
   instrument = selected_values[1] # list of instruments
@@ -362,11 +362,11 @@ def update_price_future_table():
 @anvil.server.callable
 def update_spread_chart(selected_values):
   # Get the data from our server function, and store it as 'db_funding'
-  db_perp = app_tables.price_perp.search()
-  db_0625 = app_tables.price_0625.search()
-  db_0924 = app_tables.price_0924.search()
+  db_perp = app_tables.price_perp.search(tables.order_by("time", ascending=True))
+  #db_0625 = app_tables.price_0625.search(tables.order_by("time", ascending=True))
+  db_0924 = app_tables.price_0924.search(tables.order_by("time", ascending=True))
   #db_1231 = app_tables.price_1231.search()
-  db_funding = read_funding_table()
+  db_funding = app_tables.funding.search(tables.order_by("time", ascending=True))
 
   asset = selected_values[0] # list of assets
   instrument = selected_values[1] # list of instruments
@@ -436,12 +436,12 @@ def update_spread_chart(selected_values):
 @anvil.server.callable
 def update_imbalance_chart(selected_values):
   # Get the data from our server function, and store it as 'db_funding'
-  db_perp = app_tables.price_perp.search()
-  db_0625 = app_tables.price_0625.search()
-  db_0924 = app_tables.price_0924.search()
+  db_perp = app_tables.price_perp.search(tables.order_by("time", ascending=True))
+  #db_0625 = app_tables.price_0625.search(tables.order_by("time", ascending=True))
+  db_0924 = app_tables.price_0924.search(tables.order_by("time", ascending=True))
   #db_1231 = app_tables.price_1231.search()
-
-  db_funding = read_funding_table()
+  db_funding = app_tables.funding.search(tables.order_by("time", ascending=True))
+  
   instrument = selected_values[1] # list of unstruments
   asset = selected_values[0] # list of assets
 
@@ -449,11 +449,6 @@ def update_imbalance_chart(selected_values):
   coin1 = asset[0]
   coin2 = asset[1]
   coin3 = asset[2]
-   
-  #coin = asset[0]
-  #coin1 = asset[0] + '-' + instrument[0]
-  #coin2 = asset[0] + '-' + instrument[1]
-  #coin3 = asset[0] + '-' + instrument[2]
     
   data = []
   # calculate spread
@@ -490,9 +485,6 @@ def update_imbalance_chart(selected_values):
       y_imbalance3.append(( 0 - y_spread[i]) / (24 * y_fund3[i]))
     except:
       y_imbalance3.append(0)
-  #print('Y_Imbalance1: ', y_imbalance1)
-  #print('Y_Imbalance2: ', y_imbalance2)
-  #print('Y_Imbalance3: ', y_imbalance3)
   
   trace = go.Scatter(
     x = x_axis,
