@@ -192,7 +192,7 @@ def update_price_chart(selected_values):
   # Get the data from our server function, and store it as 'db_funding'
   #db_perp = app_tables.price_perp.search(tables.order_by("time", ascending=True))
   #db_0625 = app_tables.price_0625.search(tables.order_by("time", ascending=True))
-  #db_0924 = app_tables.price_0924.search(tables.order_by("time", ascending=True))
+  db_0924 = app_tables.price_0924.search(tables.order_by("time", ascending=True))
   #db_1231 = app_tables.price_1231.search()
   #db_spot = app_tables.price_spot.search(tables.order_by("time", ascending=True))
   db_funding = app_tables.funding.search(tables.order_by("time", ascending=True))
@@ -208,7 +208,8 @@ def update_price_chart(selected_values):
   print(coin1, coin2, coin3)
   
   data = []
-  x_axis = [x['time'] for x in db_funding]
+  x_axis = [x['time'] for x in db_0924]
+   
   # y_graphx = read correct data table based on instrument selection 
   y_graph1 = read_price_table(coin, instrument[0])
   y_graph2 = read_price_table(coin, instrument[1])
