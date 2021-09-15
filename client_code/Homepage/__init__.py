@@ -46,9 +46,9 @@ class Homepage(HomepageTemplate):
     self.spread_plot.data = plot_data #get data from server
     self.spread_plot.layout = {'title': charttitle_spread,'xaxis': {'title': 'date'}} # specify layout
     # Update Imbalance Graph
-    plot_data = anvil.server.call('update_imbalance_chart',selected_values)
-    self.imbalance_plot.data = plot_data #get data from server
-    self.imbalance_plot.layout = {'title': charttitle_imbalance,'xaxis': {'title': 'date'}} # specify layout
+    #plot_data = anvil.server.call('update_imbalance_chart',selected_values)
+    #self.imbalance_plot.data = plot_data #get data from server
+    #self.imbalance_plot.layout = {'title': charttitle_imbalance,'xaxis': {'title': 'date'}} # specify layout
     #Update Funding Overview Table
     self.repeating_panel_overview_table.items = anvil.server.call('read_overview_table')
     
@@ -87,9 +87,9 @@ class Homepage(HomepageTemplate):
     self.spread_plot.data = plot_data #get data from server
     self.spread_plot.layout = {'title': charttitle_spread,'xaxis': {'title': 'date'}} # specify layout
     # Update Imbalance Graph
-    plot_data = anvil.server.call('update_imbalance_chart',selected_values)
-    self.imbalance_plot.data = plot_data #get data from server
-    self.imbalance_plot.layout = {'title': charttitle_imbalance,'xaxis': {'title': 'date'}} # specify layout
+    #plot_data = anvil.server.call('update_imbalance_chart',selected_values)
+    #self.imbalance_plot.data = plot_data #get data from server
+    #self.imbalance_plot.layout = {'title': charttitle_imbalance,'xaxis': {'title': 'date'}} # specify layout
     
   def instrument1_drop_down_change(self, **event_args):
     """This method is called when an item is selected"""
@@ -118,9 +118,9 @@ class Homepage(HomepageTemplate):
     self.spread_plot.data = plot_data #get data from server
     self.spread_plot.layout = {'title': charttitle_spread,'xaxis': {'title': 'date'}} # specify layout
     # Update Imbalance Graph
-    plot_data = anvil.server.call('update_imbalance_chart',selected_values)
-    self.imbalance_plot.data = plot_data #get data from server
-    self.imbalance_plot.layout = {'title': charttitle_imbalance,'xaxis': {'title': 'date'}} # specify layout
+    #plot_data = anvil.server.call('update_imbalance_chart',selected_values)
+    #self.imbalance_plot.data = plot_data #get data from server
+    #self.imbalance_plot.layout = {'title': charttitle_imbalance,'xaxis': {'title': 'date'}} # specify layout
     
   def instrument2_drop_down_change(self, **event_args):
     """This method is called when an item is selected"""
@@ -149,9 +149,9 @@ class Homepage(HomepageTemplate):
     self.spread_plot.data = plot_data #get data from server
     self.spread_plot.layout = {'title': charttitle_spread,'xaxis': {'title': 'date'}} # specify layout
     # Update Imbalance Graph
-    plot_data = anvil.server.call('update_imbalance_chart',selected_values)
-    self.imbalance_plot.data = plot_data #get data from server
-    self.imbalance_plot.layout = {'title': charttitle_imbalance,'xaxis': {'title': 'date'}} # specify layout
+    #plot_data = anvil.server.call('update_imbalance_chart',selected_values)
+    #self.imbalance_plot.data = plot_data #get data from server
+    #self.imbalance_plot.layout = {'title': charttitle_imbalance,'xaxis': {'title': 'date'}} # specify layout
     
   def instrument3_drop_down_change(self, **event_args):
     """This method is called when an item is selected"""
