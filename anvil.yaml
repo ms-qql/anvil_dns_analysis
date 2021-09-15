@@ -277,122 +277,6 @@ db_schema:
     - name: UNI
       admin_ui: {width: 200}
       type: number
-  price_0625:
-    title: price_0625
-    client: none
-    server: full
-    columns:
-    - name: time
-      admin_ui: {width: 200}
-      type: string
-    - name: YFI
-      admin_ui: {width: 200}
-      type: number
-    - name: DOT
-      admin_ui: {width: 200}
-      type: number
-    - name: COMP
-      admin_ui: {width: 200}
-      type: number
-    - name: TRX
-      admin_ui: {width: 200}
-      type: number
-    - name: BCH
-      admin_ui: {width: 200}
-      type: number
-    - name: OKB
-      admin_ui: {width: 200}
-      type: number
-    - name: SOL
-      admin_ui: {width: 200}
-      type: number
-    - name: BTC
-      admin_ui: {width: 200}
-      type: number
-    - name: ETH
-      admin_ui: {width: 200}
-      type: number
-    - name: OMG
-      admin_ui: {width: 200}
-      type: number
-    - name: BNB
-      admin_ui: {width: 200}
-      type: number
-    - name: TRYB
-      admin_ui: {width: 200}
-      type: number
-    - name: SXP
-      admin_ui: {width: 200}
-      type: number
-    - name: AVAX
-      admin_ui: {width: 200}
-      type: number
-    - name: BAL
-      admin_ui: {width: 200}
-      type: number
-    - name: DRGN
-      admin_ui: {width: 200}
-      type: number
-    - name: XRP
-      admin_ui: {width: 200}
-      type: number
-    - name: BSV
-      admin_ui: {width: 200}
-      type: number
-    - name: AAVE
-      admin_ui: {width: 200}
-      type: number
-    - name: LINK
-      admin_ui: {width: 200}
-      type: number
-    - name: 1INCH
-      admin_ui: {width: 200}
-      type: number
-    - name: THETA
-      admin_ui: {width: 200}
-      type: number
-    - name: PAXG
-      admin_ui: {width: 200}
-      type: number
-    - name: DOGE
-      admin_ui: {width: 200}
-      type: number
-    - name: XTZ
-      admin_ui: {width: 200}
-      type: number
-    - name: WAVES
-      admin_ui: {width: 200}
-      type: number
-    - name: EOS
-      admin_ui: {width: 200}
-      type: number
-    - name: FIL
-      admin_ui: {width: 200}
-      type: number
-    - name: ALGO
-      admin_ui: {width: 200}
-      type: number
-    - name: SUSHI
-      admin_ui: {width: 200}
-      type: number
-    - name: MATIC
-      admin_ui: {width: 200}
-      type: number
-    - name: CREAM
-      admin_ui: {width: 200}
-      type: number
-    - name: ADA
-      admin_ui: {width: 200}
-      type: number
-    - name: XAUT
-      admin_ui: {width: 200}
-      type: number
-    - name: ATOM
-      admin_ui: {width: 200}
-      type: number
-    - name: UNI
-      admin_ui: {width: 200}
-      type: number
   price_0924:
     title: price_0924
     client: full
@@ -646,6 +530,122 @@ db_schema:
       admin_ui: {width: 200}
       type: number
     - name: imbal_usd_perp
+      admin_ui: {width: 200}
+      type: number
+  price_1231:
+    title: price_1231
+    client: none
+    server: full
+    columns:
+    - name: time
+      admin_ui: {width: 200}
+      type: string
+    - name: YFI
+      admin_ui: {width: 200}
+      type: number
+    - name: DOT
+      admin_ui: {width: 200}
+      type: number
+    - name: COMP
+      admin_ui: {width: 200}
+      type: number
+    - name: TRX
+      admin_ui: {width: 200}
+      type: number
+    - name: BCH
+      admin_ui: {width: 200}
+      type: number
+    - name: OKB
+      admin_ui: {width: 200}
+      type: number
+    - name: SOL
+      admin_ui: {width: 200}
+      type: number
+    - name: BTC
+      admin_ui: {width: 200}
+      type: number
+    - name: ETH
+      admin_ui: {width: 200}
+      type: number
+    - name: OMG
+      admin_ui: {width: 200}
+      type: number
+    - name: BNB
+      admin_ui: {width: 200}
+      type: number
+    - name: TRYB
+      admin_ui: {width: 200}
+      type: number
+    - name: SXP
+      admin_ui: {width: 200}
+      type: number
+    - name: AVAX
+      admin_ui: {width: 200}
+      type: number
+    - name: BAL
+      admin_ui: {width: 200}
+      type: number
+    - name: DRGN
+      admin_ui: {width: 200}
+      type: number
+    - name: XRP
+      admin_ui: {width: 200}
+      type: number
+    - name: BSV
+      admin_ui: {width: 200}
+      type: number
+    - name: AAVE
+      admin_ui: {width: 200}
+      type: number
+    - name: LINK
+      admin_ui: {width: 200}
+      type: number
+    - name: 1INCH
+      admin_ui: {width: 200}
+      type: number
+    - name: THETA
+      admin_ui: {width: 200}
+      type: number
+    - name: PAXG
+      admin_ui: {width: 200}
+      type: number
+    - name: DOGE
+      admin_ui: {width: 200}
+      type: number
+    - name: XTZ
+      admin_ui: {width: 200}
+      type: number
+    - name: WAVES
+      admin_ui: {width: 200}
+      type: number
+    - name: EOS
+      admin_ui: {width: 200}
+      type: number
+    - name: FIL
+      admin_ui: {width: 200}
+      type: number
+    - name: ALGO
+      admin_ui: {width: 200}
+      type: number
+    - name: SUSHI
+      admin_ui: {width: 200}
+      type: number
+    - name: MATIC
+      admin_ui: {width: 200}
+      type: number
+    - name: CREAM
+      admin_ui: {width: 200}
+      type: number
+    - name: ADA
+      admin_ui: {width: 200}
+      type: number
+    - name: XAUT
+      admin_ui: {width: 200}
+      type: number
+    - name: ATOM
+      admin_ui: {width: 200}
+      type: number
+    - name: UNI
       admin_ui: {width: 200}
       type: number
 renamed: true

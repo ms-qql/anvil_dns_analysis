@@ -61,7 +61,7 @@ class Homepage(HomepageTemplate):
     asset3 = 'LINK'
     instrument1 = 'PERP'
     instrument2 = '0924'
-    instrument3 = '0625'
+    instrument3 = '1231'
     return [asset1, asset2, asset3], [instrument1, instrument2, instrument3] 
       
 

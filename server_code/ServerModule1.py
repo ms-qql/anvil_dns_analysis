@@ -64,7 +64,7 @@ def query_prices(col_name, future_instrument):
 def read_price_table(coin, instrument):
   # Get the data from correct data table
   db_perp = app_tables.price_perp.search(tables.order_by("time", ascending=True))
-  db_0625 = app_tables.price_0625.search(tables.order_by("time", ascending=True))
+  db_1231 = app_tables.price_1231.search(tables.order_by("time", ascending=True))
   db_0924 = app_tables.price_0924.search(tables.order_by("time", ascending=True))
   #db_1231 = app_tables.price_1231.search()
   db_spot = app_tables.price_spot.search(tables.order_by("time", ascending=True))
@@ -86,9 +86,9 @@ def read_price_table(coin, instrument):
     except:
       y_graph = [x[coin] for x in db_perp]
   else:
-    print('Instrument = 0625 or other')
+    print('Instrument = 1231 or other')
     try:
-      y_graph = [x[coin] for x in db_0625]
+      y_graph = [x[coin] for x in db_1231]
     except:
       y_graph = [x[coin] for x in db_perp]
     
@@ -191,7 +191,7 @@ def update_funding_table():
 def update_price_chart(selected_values):
   # Get the data from our server function, and store it as 'db_funding'
   #db_perp = app_tables.price_perp.search(tables.order_by("time", ascending=True))
-  #db_0625 = app_tables.price_0625.search(tables.order_by("time", ascending=True))
+  #db_1231 = app_tables.price_1231.search(tables.order_by("time", ascending=True))
   db_0924 = app_tables.price_0924.search(tables.order_by("time", ascending=True))
   #db_1231 = app_tables.price_1231.search()
   #db_spot = app_tables.price_spot.search(tables.order_by("time", ascending=True))
@@ -260,9 +260,6 @@ def update_price_perp_table():
       elif future_instrument == 'USD':
         price_old = app_tables.price_spot.search() 
         price_columns = app_tables.price_spot.list_columns()
-      elif future_instrument == '0625':
-        price_old = app_tables.price_0625.search() 
-        price_columns = app_tables.price_0625.list_columns()
       elif future_instrument == '0924':
         price_old = app_tables.price_0924.search()  
         price_columns = app_tables.price_0924.list_columns()
@@ -288,8 +285,6 @@ def update_price_perp_table():
         app_tables.price_perp.add_row(**dict_price_latest) # Add row to pricing data table
       elif future_instrument == 'USD':
         app_tables.price_spot.add_row(**dict_price_latest) # Add row to pricing data table
-      elif future_instrument == '0625':
-        app_tables.price_0625.add_row(**dict_price_latest) # Add row to pricing data table
       elif future_instrument == '0924':
         app_tables.price_0924.add_row(**dict_price_latest) # Add row to pricing data table
       elif future_instrument == '1231':
@@ -311,7 +306,7 @@ def update_price_future_table():
     #future_instruments = [r['name'] for r in app_tables.instruments.search()]
     #future_instruments.remove('USD') # Remove USD item, to keep only futures
     #future_instruments.remove('1231') # Remove item, as no valid contracts yet
-    future_instruments = ['0924','0625']
+    future_instruments = ['0924','1231']
     print(future_instruments)
     
     for future_instrument in future_instruments:
@@ -320,9 +315,6 @@ def update_price_future_table():
       if future_instrument == 'PERP':
         price_old = app_tables.price_perp.search()
         price_columns = app_tables.price_perp.list_columns()
-      elif future_instrument == '0625':
-        price_old = app_tables.price_0625.search() 
-        price_columns = app_tables.price_0625.list_columns()
       elif future_instrument == '0924':
         price_old = app_tables.price_0924.search()  
         price_columns = app_tables.price_0924.list_columns()
@@ -346,8 +338,6 @@ def update_price_future_table():
       dict_price_latest = query_prices(col_name, future_instrument)
       if future_instrument == 'PERP':
         app_tables.price_perp.add_row(**dict_price_latest) # Add row to pricing data table
-      elif future_instrument == '0625':
-        app_tables.price_0625.add_row(**dict_price_latest) # Add row to pricing data table
       elif future_instrument == '0924':
         app_tables.price_0924.add_row(**dict_price_latest) # Add row to pricing data table
       elif future_instrument == '1231':
@@ -438,9 +428,8 @@ def update_spread_chart(selected_values):
 def update_imbalance_chart(selected_values):
   # Get the data from our server function, and store it as 'db_funding'
   db_perp = app_tables.price_perp.search(tables.order_by("time", ascending=True))
-  #db_0625 = app_tables.price_0625.search(tables.order_by("time", ascending=True))
   db_0924 = app_tables.price_0924.search(tables.order_by("time", ascending=True))
-  #db_1231 = app_tables.price_1231.search()
+  #db_1231 = app_tables.price_1231.search(tables.order_by("time", ascending=True))
   db_funding = app_tables.funding.search(tables.order_by("time", ascending=True))
   
   instrument = selected_values[1] # list of unstruments
