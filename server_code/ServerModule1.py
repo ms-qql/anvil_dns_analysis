@@ -64,7 +64,7 @@ def query_prices(col_name, future_instrument):
 def read_price_table(coin, instrument):
   # Get the data from correct data table
   db_perp = app_tables.price_perp.search(tables.order_by("time", ascending=True))
-  #db_0625 = app_tables.price_0625.search(tables.order_by("time", ascending=True))
+  db_0625 = app_tables.price_0625.search(tables.order_by("time", ascending=True))
   db_0924 = app_tables.price_0924.search(tables.order_by("time", ascending=True))
   #db_1231 = app_tables.price_1231.search()
   db_spot = app_tables.price_spot.search(tables.order_by("time", ascending=True))
