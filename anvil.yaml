@@ -25,7 +25,7 @@ services:
 package_name: Trading_Dashboard
 allow_embedding: false
 name: DNS Analysis
-runtime_options: {version: 2, client_version: '3', server_version: python3-full}
+runtime_options: {version: 2, client_version: '3', server_version: python3-full, server_spec: null}
 metadata: {}
 startup_form: Homepage
 db_schema:

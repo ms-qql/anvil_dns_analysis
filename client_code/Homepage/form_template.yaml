@@ -315,6 +315,7 @@ components:
           background: ''}
         name: repeating_panel_overview_table
         layout_properties: {pinned: false}
+        data_bindings: []
 - type: FlowPanel
   properties: {}
   name: navbar_links
