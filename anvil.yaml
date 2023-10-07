@@ -1,22 +1,4 @@
-scheduled_tasks:
-- task_name: update_funding_table
-  time_spec:
-    n: 1
-    every: hour
-    at: {minute: 3}
-  job_id: KNJSCIUR
-- task_name: update_price_perp_table
-  time_spec:
-    n: 1
-    every: hour
-    at: {minute: 4}
-  job_id: VLQSYSYF
-- task_name: update_price_future_table
-  time_spec:
-    n: 1
-    every: hour
-    at: {minute: 5}
-  job_id: FDSRAIZC
+scheduled_tasks: []
 dependencies: []
 services:
 - source: /runtime/services/tables.yml
