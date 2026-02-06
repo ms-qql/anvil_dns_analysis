@@ -1,329 +1,295 @@
-is_package: true
-container:
-  type: HtmlTemplate
-  properties: {html: '@theme:standard-page.html'}
-  data_bindings:
-  - {property: tag, code: 'self.item[''name'']'}
 components:
-- type: ColumnPanel
-  properties: {col_widths: '{"IAAZBL":12,"GZCYSA":24,"QZJAVB":24}'}
-  name: content_panel
-  layout_properties: {slot: default}
-  components:
-  - type: ColumnPanel
-    properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
-      wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
-      spacing_below: small, background: ''}
-    name: card_1
-    layout_properties: {grid_position: 'ADVYGS,GZCYSA', full_width_row: true}
-    components:
-    - type: Plot
-      properties: {spacing_above: small, spacing_below: small, height: 287, visible: true,
-        tooltip: '', interactive: true}
+- components:
+  - components:
+    - layout_properties: {full_width_row: true, grid_position: 'QUNUSQ,RKDCFD'}
       name: price_plot
-      layout_properties: {grid_position: 'QUNUSQ,RKDCFD', full_width_row: true}
-    - type: ColumnPanel
-      properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
-        wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
-        spacing_below: small, background: ''}
-      name: card_1_copy_2
+      properties: {height: 287, interactive: true, spacing_above: small, spacing_below: small, tooltip: '', visible: true}
+      type: Plot
+    - components:
+      - layout_properties: {full_width_row: true, grid_position: 'QUNUSQ,RKDCFD'}
+        name: funding_plot
+        properties: {height: 286, interactive: true, spacing_above: small, spacing_below: small, tooltip: '', visible: true}
+        type: Plot
       layout_properties:
         col_widths: {}
-        grid_position: DYJAXZ,OCARFB
         full_width_row: true
-      components:
-      - type: Plot
-        properties: {spacing_above: small, spacing_below: small, height: 286, visible: true,
-          tooltip: '', interactive: true}
-        name: funding_plot
-        layout_properties: {grid_position: 'QUNUSQ,RKDCFD', full_width_row: true}
-  - type: ColumnPanel
-    properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
-      wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
-      spacing_below: small, background: ''}
-    name: card_1_copy_3
+        grid_position: DYJAXZ,OCARFB
+      name: card_1_copy_2
+      properties: {background: '', border: '', col_spacing: medium, col_widths: '{}', foreground: '', role: card, spacing_above: small, spacing_below: small, tooltip: '', visible: true, wrap_on: mobile}
+      type: ColumnPanel
+    layout_properties: {full_width_row: true, grid_position: 'ADVYGS,GZCYSA'}
+    name: card_1
+    properties: {background: '', border: '', col_spacing: medium, col_widths: '{}', foreground: '', role: card, spacing_above: small, spacing_below: small, tooltip: '', visible: true, wrap_on: mobile}
+    type: ColumnPanel
+  - components:
+    - layout_properties: {full_width_row: true, grid_position: 'QUNUSQ,RKDCFD'}
+      name: spread_plot
+      properties: {height: 289, interactive: true, spacing_above: small, spacing_below: small, tooltip: '', visible: true}
+      type: Plot
+    - components:
+      - layout_properties: {full_width_row: true, grid_position: 'QUNUSQ,RKDCFD'}
+        name: imbalance_plot
+        properties: {height: 285, interactive: true, spacing_above: small, spacing_below: small, tooltip: '', visible: true}
+        type: Plot
+      layout_properties:
+        col_widths: {}
+        full_width_row: true
+        grid_position: EBVNVZ,XHIPIO
+      name: card_1_copy_4
+      properties: {background: '', border: '', col_spacing: medium, col_widths: '{}', foreground: '', role: card, spacing_above: small, spacing_below: small, tooltip: '', visible: true, wrap_on: mobile}
+      type: ColumnPanel
     layout_properties:
       col_widths: {}
-      grid_position: ADVYGS,QZJAVB
       full_width_row: true
-    components:
-    - type: Plot
-      properties: {spacing_above: small, spacing_below: small, height: 289, visible: true,
-        tooltip: '', interactive: true}
-      name: spread_plot
-      layout_properties: {grid_position: 'QUNUSQ,RKDCFD', full_width_row: true}
-    - type: ColumnPanel
-      properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
-        wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
-        spacing_below: small, background: ''}
-      name: card_1_copy_4
-      layout_properties:
-        col_widths: {}
-        grid_position: EBVNVZ,XHIPIO
-        full_width_row: true
-      components:
-      - type: Plot
-        properties: {spacing_above: small, spacing_below: small, height: 285, visible: true,
-          tooltip: '', interactive: true}
-        name: imbalance_plot
-        layout_properties: {grid_position: 'QUNUSQ,RKDCFD', full_width_row: true}
-  - type: ColumnPanel
-    properties: {role: card, col_widths: '{}'}
-    name: card_4
-    layout_properties: {grid_position: 'ADVYGS,IAAZBL', full_width_row: true}
-    components:
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: Assets, font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-        underline: false, icon: ''}
+      grid_position: ADVYGS,QZJAVB
+    name: card_1_copy_3
+    properties: {background: '', border: '', col_spacing: medium, col_widths: '{}', foreground: '', role: card, spacing_above: small, spacing_below: small, tooltip: '', visible: true, wrap_on: mobile}
+    type: ColumnPanel
+  - components:
+    - layout_properties: {full_width_row: false, grid_position: 'MXNLBD,YSHJDI'}
       name: label_11
-      layout_properties: {grid_position: 'MXNLBD,YSHJDI', full_width_row: false}
-    - type: DropDown
-      properties:
-        role: null
-        align: full
-        tooltip: ''
-        placeholder: Select..
-        border: ''
-        enabled: true
-        foreground: ''
-        items: []
-        visible: true
-        font_size: null
-        font: ''
-        spacing_above: small
-        spacing_below: small
-        italic: false
-        background: ''
-        bold: false
-        underline: false
-        include_placeholder: true
-      name: asset1_drop_down
-      layout_properties: {grid_position: 'QQMBNW,OLDDRX'}
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: Assets, tooltip: '', underline: false, visible: true}
+      type: Label
+    - data_bindings:
+      - {code: 'self.item[''asset1_value'']', property: selected_value, writeback: true}
       event_bindings: {change: asset1_drop_down_change}
-      data_bindings:
-      - {property: selected_value, code: 'self.item[''asset1_value'']', writeback: true}
-    - type: DropDown
+      layout_properties: {grid_position: 'QQMBNW,OLDDRX'}
+      name: asset1_drop_down
       properties:
-        role: null
         align: full
-        tooltip: ''
-        placeholder: Select..
-        border: ''
-        enabled: true
-        foreground: ''
-        items: []
-        visible: true
-        font_size: null
-        font: ''
-        spacing_above: small
-        spacing_below: small
-        italic: false
         background: ''
         bold: false
-        underline: false
+        border: ''
+        enabled: true
+        font: ''
+        font_size: null
+        foreground: ''
         include_placeholder: true
-      name: asset2_drop_down
+        italic: false
+        items: []
+        placeholder: Select..
+        role: null
+        spacing_above: small
+        spacing_below: small
+        tooltip: ''
+        underline: false
+        visible: true
+      type: DropDown
+    - event_bindings: {change: asset2_drop_down_change}
       layout_properties: {grid_position: 'BSJTRV,GLFRPA'}
-      event_bindings: {change: asset2_drop_down_change}
-    - type: DropDown
+      name: asset2_drop_down
       properties:
-        role: null
         align: full
-        tooltip: ''
+        background: ''
+        bold: false
+        border: ''
+        enabled: true
+        font: ''
+        font_size: null
+        foreground: ''
+        include_placeholder: true
+        italic: false
+        items: []
         placeholder: Select..
-        border: ''
-        enabled: true
-        foreground: ''
-        items: []
-        visible: true
-        font_size: null
-        font: ''
+        role: null
         spacing_above: small
         spacing_below: small
-        italic: false
-        background: ''
-        bold: false
+        tooltip: ''
         underline: false
-        include_placeholder: true
-      name: asset3_drop_down
+        visible: true
+      type: DropDown
+    - event_bindings: {change: asset3_drop_down_change}
       layout_properties: {grid_position: 'GNIWAY,TZWCPD'}
-      event_bindings: {change: asset3_drop_down_change}
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: Instruments, font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: false, background: '', bold: true,
-        underline: false, icon: ''}
+      name: asset3_drop_down
+      properties:
+        align: full
+        background: ''
+        bold: false
+        border: ''
+        enabled: true
+        font: ''
+        font_size: null
+        foreground: ''
+        include_placeholder: true
+        italic: false
+        items: []
+        placeholder: Select..
+        role: null
+        spacing_above: small
+        spacing_below: small
+        tooltip: ''
+        underline: false
+        visible: true
+      type: DropDown
+    - layout_properties: {grid_position: 'ITOUFQ,FWAQGQ'}
       name: label_17
-      layout_properties: {grid_position: 'ITOUFQ,FWAQGQ'}
-    - type: DropDown
-      properties:
-        role: null
-        align: full
-        tooltip: ''
-        placeholder: PERP
-        border: ''
-        enabled: true
-        foreground: ''
-        items: []
-        visible: true
-        font_size: null
-        font: ''
-        spacing_above: small
-        spacing_below: small
-        italic: false
-        background: ''
-        bold: false
-        underline: false
-        include_placeholder: true
-      name: instrument1_drop_down
-      layout_properties: {grid_position: 'GCWZOZ,KBGKJG'}
+      properties: {align: left, background: '', bold: true, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: Instruments, tooltip: '', underline: false, visible: true}
+      type: Label
+    - data_bindings:
+      - {code: 'self.item[''instrument1_dropdown'']', property: selected_value, writeback: true}
       event_bindings: {change: instrument1_drop_down_change}
-      data_bindings:
-      - {property: selected_value, code: 'self.item[''instrument1_dropdown'']', writeback: true}
-    - type: DropDown
+      layout_properties: {grid_position: 'GCWZOZ,KBGKJG'}
+      name: instrument1_drop_down
       properties:
-        role: null
         align: full
-        tooltip: ''
-        placeholder: 0924
-        border: ''
-        enabled: true
-        foreground: ''
-        items: []
-        visible: true
-        font_size: null
-        font: ''
-        spacing_above: small
-        spacing_below: small
-        italic: false
         background: ''
         bold: false
-        underline: false
+        border: ''
+        enabled: true
+        font: ''
+        font_size: null
+        foreground: ''
         include_placeholder: true
-      name: instrument2_drop_down
+        italic: false
+        items: []
+        placeholder: PERP
+        role: null
+        spacing_above: small
+        spacing_below: small
+        tooltip: ''
+        underline: false
+        visible: true
+      type: DropDown
+    - event_bindings: {change: instrument2_drop_down_change}
       layout_properties: {grid_position: 'XQFCJW,AYVJTX'}
-      event_bindings: {change: instrument2_drop_down_change}
-    - type: DropDown
+      name: instrument2_drop_down
       properties:
-        role: null
         align: full
-        tooltip: ''
-        placeholder: '1231'
-        border: ''
-        enabled: true
-        foreground: ''
-        items: []
-        visible: true
-        font_size: null
-        font: ''
-        spacing_above: small
-        spacing_below: small
-        italic: false
         background: ''
         bold: false
-        underline: false
+        border: ''
+        enabled: true
+        font: ''
+        font_size: null
+        foreground: ''
         include_placeholder: true
-      name: instrument3_drop_down
+        italic: false
+        items: []
+        placeholder: '0924'
+        role: null
+        spacing_above: small
+        spacing_below: small
+        tooltip: ''
+        underline: false
+        visible: true
+      type: DropDown
+    - event_bindings: {change: instrument3_drop_down_change}
       layout_properties: {grid_position: 'YBOZOC,PHVEPT'}
-      event_bindings: {change: instrument3_drop_down_change}
-    - type: Label
-      properties: {role: null, align: left, tooltip: '', border: '', foreground: '',
-        visible: true, text: 'Initial Setup:', font_size: null, font: '', spacing_above: small,
-        icon_align: left, spacing_below: small, italic: true, background: '', bold: false,
-        underline: false, icon: ''}
-      name: setup_label
-      layout_properties: {grid_position: 'QAXORE,BVDEUE'}
-    - type: FileLoader
+      name: instrument3_drop_down
       properties:
+        align: full
+        background: ''
+        bold: false
+        border: ''
+        enabled: true
+        font: ''
+        font_size: null
+        foreground: ''
+        include_placeholder: true
+        italic: false
+        items: []
+        placeholder: '1231'
+        role: null
+        spacing_above: small
+        spacing_below: small
+        tooltip: ''
+        underline: false
+        visible: true
+      type: DropDown
+    - layout_properties: {grid_position: 'QAXORE,BVDEUE'}
+      name: setup_label
+      properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: true, role: null, spacing_above: small, spacing_below: small, text: 'Initial Setup:', tooltip: '', underline: false, visible: true}
+      type: Label
+    - event_bindings: {change: funding_loader_change}
+      layout_properties: {grid_position: 'UZYRHO,LOTYIW'}
+      name: funding_loader
+      properties:
+        align: center
+        background: ''
+        bold: false
+        border: ''
+        enabled: true
+        file: null
+        file_types: null
+        files: []
+        font: ''
+        font_size: null
+        foreground: ''
+        icon: fa:upload
+        icon_align: left
+        italic: false
+        multiple: false
         role: raised
         show_state: true
-        align: center
-        tooltip: ''
-        border: ''
-        file_types: null
-        enabled: true
-        files: []
-        foreground: ''
-        visible: true
-        text: Upload Tables
-        font_size: null
-        font: ''
         spacing_above: small
-        icon_align: left
         spacing_below: small
-        italic: false
-        file: null
-        background: ''
-        bold: false
-        underline: false
-        multiple: false
-        icon: fa:upload
-      name: funding_loader
-      layout_properties: {grid_position: 'UZYRHO,LOTYIW'}
-      event_bindings: {change: funding_loader_change}
-    - type: Button
-      properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
-        foreground: '', visible: true, text: Update Inputs, font_size: null, font: '',
-        spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false, icon: ''}
-      name: update_funding_button
-      layout_properties: {grid_position: 'OGUEMY,ISMMTG'}
-      event_bindings: {click: update_funding_button_click}
-    - type: Button
-      properties: {role: primary-color, align: full, tooltip: '', border: '', enabled: true,
-        foreground: '', visible: true, text: Refresh Overview Table, font_size: null,
-        font: '', spacing_above: small, icon_align: left, spacing_below: small, italic: false,
-        background: '', bold: false, underline: false, icon: ''}
-      name: refresh_overview_table_button
-      layout_properties: {grid_position: 'JQTKDS,QIPDSX'}
-      event_bindings: {click: test_button_click}
-  - type: ColumnPanel
-    properties: {role: card, tooltip: '', border: '', foreground: '', visible: true,
-      wrap_on: mobile, col_spacing: medium, spacing_above: small, col_widths: '{}',
-      spacing_below: small, background: ''}
-    name: card_2
-    layout_properties: {grid_position: 'IYIUIC,BNGDMV', full_width_row: true}
-    components:
-    - type: DataGrid
-      properties:
-        role: null
-        columns:
-        - {id: MJRKDX, title: Asset, data_key: name}
-        - {id: KHPPRI, title: Funding 24h, data_key: funding_24h}
-        - {id: NYWKRH, title: Spread Perp_fut, data_key: spread_perp_fut}
-        - {id: KGYJMY, title: Imbal Perp_fut, data_key: imbal_perp_fut}
-        - {id: SYTHCC, title: Spread Usd_perp, data_key: spread_usd_perp}
-        - {id: AFMORA, title: Imbal Usd_perp, data_key: imbal_usd_perp}
-        auto_header: true
+        text: Upload Tables
         tooltip: ''
-        border: ''
-        foreground: ''
-        rows_per_page: 50
+        underline: false
         visible: true
+      type: FileLoader
+    - event_bindings: {click: update_funding_button_click}
+      layout_properties: {grid_position: 'OGUEMY,ISMMTG'}
+      name: update_funding_button
+      properties: {align: full, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: primary-color, spacing_above: small, spacing_below: small, text: Update Inputs, tooltip: '', underline: false, visible: true}
+      type: Button
+    - event_bindings: {click: test_button_click}
+      layout_properties: {grid_position: 'JQTKDS,QIPDSX'}
+      name: refresh_overview_table_button
+      properties: {align: full, background: '', bold: false, border: '', enabled: true, font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: primary-color, spacing_above: small, spacing_below: small, text: Refresh Overview Table, tooltip: '', underline: false, visible: true}
+      type: Button
+    layout_properties: {full_width_row: true, grid_position: 'ADVYGS,IAAZBL'}
+    name: card_4
+    properties: {col_widths: '{}', role: card}
+    type: ColumnPanel
+  - components:
+    - components:
+      - data_bindings: []
+        layout_properties: {pinned: false}
+        name: repeating_panel_overview_table
+        properties: {background: '', border: solid gray 1px, foreground: '', item_template: Homepage.RowTemplate3, items: null, role: null, spacing_above: none, spacing_below: none, tooltip: '', visible: true}
+        type: RepeatingPanel
+      layout_properties: {full_width_row: true, grid_position: 'ZOBDSG,QUQHDU'}
+      name: data_grid_overview_table
+      properties:
+        auto_header: true
+        background: ''
+        border: ''
+        columns:
+        - {data_key: name, id: MJRKDX, title: Asset}
+        - {data_key: funding_24h, id: KHPPRI, title: Funding 24h}
+        - {data_key: spread_perp_fut, id: NYWKRH, title: Spread Perp_fut}
+        - {data_key: imbal_perp_fut, id: KGYJMY, title: Imbal Perp_fut}
+        - {data_key: spread_usd_perp, id: SYTHCC, title: Spread Usd_perp}
+        - {data_key: imbal_usd_perp, id: AFMORA, title: Imbal Usd_perp}
+        foreground: ''
+        role: null
+        rows_per_page: 50
         show_page_controls: false
         spacing_above: small
         spacing_below: small
-        background: ''
-      name: data_grid_overview_table
-      layout_properties: {grid_position: 'ZOBDSG,QUQHDU', full_width_row: true}
-      components:
-      - type: RepeatingPanel
-        properties: {role: null, tooltip: '', border: solid gray 1px, foreground: '',
-          items: null, visible: true, spacing_above: none, spacing_below: none, item_template: Homepage.RowTemplate3,
-          background: ''}
-        name: repeating_panel_overview_table
-        layout_properties: {pinned: false}
-        data_bindings: []
-- type: FlowPanel
-  properties: {}
+        tooltip: ''
+        visible: true
+      type: DataGrid
+    layout_properties: {full_width_row: true, grid_position: 'IYIUIC,BNGDMV'}
+    name: card_2
+    properties: {background: '', border: '', col_spacing: medium, col_widths: '{}', foreground: '', role: card, spacing_above: small, spacing_below: small, tooltip: '', visible: true, wrap_on: mobile}
+    type: ColumnPanel
+  layout_properties: {slot: default}
+  name: content_panel
+  properties: {col_widths: '{"IAAZBL":12,"GZCYSA":24,"QZJAVB":24}'}
+  type: ColumnPanel
+- layout_properties: {slot: nav-right}
   name: navbar_links
-  layout_properties: {slot: nav-right}
-- type: Label
-  properties: {role: null, align: left, tooltip: '', border: '', foreground: '', visible: true,
-    text: DNS Analysis, font_size: null, font: '', spacing_above: small, icon_align: left,
-    spacing_below: small, italic: false, background: '', bold: false, underline: false,
-    icon: ''}
+  properties: {}
+  type: FlowPanel
+- layout_properties: {slot: title}
   name: label_1
-  layout_properties: {slot: title}
+  properties: {align: left, background: '', bold: false, border: '', font: '', font_size: null, foreground: '', icon: '', icon_align: left, italic: false, role: null, spacing_above: small, spacing_below: small, text: DNS Analysis, tooltip: '', underline: false, visible: true}
+  type: Label
+container:
+  data_bindings:
+  - {code: 'self.item[''name'']', property: tag}
+  properties: {html: '@theme:standard-page.html'}
+  type: HtmlTemplate
+is_package: true
